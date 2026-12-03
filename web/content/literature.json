@@ -1,0 +1,35 @@
+[
+  {
+    "id": "billings-2011",
+    "authors": "Stephen B. Billings",
+    "year": 2011,
+    "title": "Estimating the value of a new transit option",
+    "journal": "Regional Science and Urban Economics",
+    "corridor": "LYNX Blue Line (South Corridor), Charlotte, NC",
+    "headline_metric": "+4.0% SFR / +11.3% Condo Walkshed Premium",
+    "summary": "Using repeat-sales and quasi-experimental boundary comparisons around Charlotte's original LYNX Blue Line, Billings identifies significant property value capitalization within 1 mile of station platforms, with stronger percentage premiums for higher-density condominiums than single-family homes.",
+    "red_line_implication": "Station areas with existing multifamily and commercial zoning—such as Charlotte Gateway Station (75% MFR) and Eastfield (62% Commercial/TOD)—are positioned for the earliest and steepest land-value appreciation."
+  },
+  {
+    "id": "yan-delmelle-duncan-2012",
+    "authors": "Sipei Yan, Eric Delmelle, & Michael Duncan",
+    "year": 2012,
+    "title": "The impact of a new light rail system on single-family property values in Charlotte, North Carolina",
+    "journal": "Journal of Transport and Land Use",
+    "corridor": "LYNX Blue Line, Charlotte, NC",
+    "headline_metric": "Pre-Opening Anticipation & CBD Distance Gradient",
+    "summary": "Examining residential transactions across planning, construction, and revenue-service phases, this study demonstrates that land markets capitalize transit access prior to train operations once alignment certainty is established, while distance to Uptown Charlotte remains a primary pricing driver.",
+    "red_line_implication": "Because CATS is advancing 30% engineering design in 2026–2028 ahead of construction, municipal land acquisition, NOAH preservation, and zoning updates cannot wait until revenue service."
+  },
+  {
+    "id": "delmelle-duncan-2012",
+    "authors": "Eric C. Delmelle & Michael Duncan",
+    "year": 2012,
+    "title": "Transit-oriented development in Charlotte, NC: Institutional challenges and spatial patterns",
+    "journal": "Journal of Transport Geography / Urban Policy Literature",
+    "corridor": "Charlotte Station Areas",
+    "headline_metric": "Zoning Alignment & Neighborhood Preservation",
+    "summary": "Analyzes how Charlotte's Transit-Oriented Development (TOD) zoning overlays interact with existing neighborhood fabric, showing that infrastructure investment alone does not produce equitable infill without proactive station-area zoning and anti-displacement safeguards.",
+    "red_line_implication": "Over 70% of walkshed parcels in Derita, Huntersville, Cornelius, and Davidson are currently single-family residential, requiring tailored station-area plans that respect historic town centers while enabling context-sensitive housing."
+  }
+]

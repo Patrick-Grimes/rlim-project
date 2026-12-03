@@ -10,7 +10,7 @@ data/bronze/gtfs/*.zip
 */.ipynb_checkpoints/
 
 # DuckDB Warehouse & Large Raw GeoJSONs
-data/
+/data/
 *.duckdb
 *.geojson
 
