@@ -1,0 +1,6 @@
+{
+  "type": "FeatureCollection",
+  "features": [],
+  "_rlim_placeholder": true,
+  "_rlim_note": "PLACEHOLDER — empty FeatureCollection so the map UI can load. Replace with the real CATS Red Line stations export. Patrick: git add -f web/public/data/stations.geojson and prefer a gitignore exception for !web/public/data/*.geojson"
+}

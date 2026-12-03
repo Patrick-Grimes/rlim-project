@@ -1,0 +1,70 @@
+import { promises as fs } from "fs";
+import path from "path";
+import type {
+  CorridorTransferRow,
+  LiteratureStudy,
+  RedLineStation,
+  RedLineSummary,
+  WalkshedZoningRow,
+} from "@/lib/types";
+
+export type {
+  CorridorTransferRow,
+  LiteratureStudy,
+  RedLineStation,
+  RedLineSummary,
+  WalkshedZoningRow,
+} from "@/lib/types";
+
+export {
+  MOUNT_MOURNE_NOTE,
+  hasMecklenburgMetrics,
+  isMountMourne,
+} from "@/lib/types";
+
+const root = process.cwd();
+const dataDir = path.join(root, "public", "data");
+const contentDir = path.join(root, "content");
+
+async function readJsonFile<T>(filePath: string): Promise<T> {
+  const raw = await fs.readFile(filePath, "utf8");
+  return JSON.parse(raw) as T;
+}
+
+export async function getRedLineSummary(): Promise<RedLineSummary> {
+  return readJsonFile<RedLineSummary>(
+    path.join(dataDir, "red_line_summary.json"),
+  );
+}
+
+export async function getRedLineStations(): Promise<RedLineStation[]> {
+  return readJsonFile<RedLineStation[]>(
+    path.join(dataDir, "red_line_stations.json"),
+  );
+}
+
+export async function getWalkshedZoning(): Promise<WalkshedZoningRow[]> {
+  return readJsonFile<WalkshedZoningRow[]>(
+    path.join(dataDir, "red_line_walkshed_zoning.json"),
+  );
+}
+
+export async function getCorridorTransfers(): Promise<CorridorTransferRow[]> {
+  return readJsonFile<CorridorTransferRow[]>(
+    path.join(dataDir, "corridor_transfers.json"),
+  );
+}
+
+export async function getLiterature(): Promise<LiteratureStudy[]> {
+  return readJsonFile<LiteratureStudy[]>(
+    path.join(contentDir, "literature.json"),
+  );
+}
+
+export async function getPolicyBriefMarkdown(): Promise<string> {
+  return fs.readFile(path.join(contentDir, "policy-brief.md"), "utf8");
+}
+
+export async function getCreditsMarkdown(): Promise<string> {
+  return fs.readFile(path.join(contentDir, "credits.md"), "utf8");
+}
