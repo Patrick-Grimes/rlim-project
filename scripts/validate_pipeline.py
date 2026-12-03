@@ -14,6 +14,7 @@ FIG_DIR = Path("docs/figures")
 MD_LIQUIDITY = Path("docs/liquidity_summary.md")
 MD_REGRESSION = Path("docs/regression_summary.md")
 
+
 def run_checks():
     print("=" * 75)
     print("RLIM: WAREHOUSE, MODELING & ARTIFACT VALIDATION AUDIT")
@@ -70,8 +71,8 @@ def run_checks():
     for tier, n, mean_m in tier_dist:
         print(f"    - {tier:<20} {n:>7,} parcels (avg dist: {mean_m:>6.1f} m)")
 
-    # 3. LONGITUDINAL SALES PANEL COVERAGE (2012–2026)
-    print("\n[3] Auditing Sales Panel & Timeline Depth (2012–2026)...")
+    # 3. LONGITUDINAL SALES PANEL COVERAGE (2012–2025+)
+    print("\n[3] Auditing Deed Transfer Panel & Timeline Depth...")
     sales_stats = con.execute("""
         SELECT 
             MIN(sale_year), 
@@ -81,12 +82,12 @@ def run_checks():
         FROM silver.sales_standardized;
     """).fetchone()
     min_yr, max_yr, distinct_yrs, total_sales = sales_stats
-    print(f"  • Standardized Sales: {total_sales:,} across {distinct_yrs} years ({min_yr} to {max_yr})")
+    print(f"  • Standardized Transfers: {total_sales:,} across {distinct_yrs} years ({min_yr} to {max_yr})")
     
-    if min_yr <= 2012 and max_yr == 2026 and distinct_yrs >= 14:
+    if min_yr <= 2012 and max_yr >= 2025 and distinct_yrs >= 13:
         print("  ✓ Pass: Longitudinal depth supports pre-construction, anticipation, and operational phases.")
     else:
-        print(f"  ❌ FAIL: Sales timeline does not span 2012–2026 (Found: {min_yr}–{max_yr}, {distinct_yrs} years).")
+        print(f"  ❌ FAIL: Sales timeline insufficient (Found: {min_yr}–{max_yr}, {distinct_yrs} years).")
         failed_checks += 1
 
     # 4. GOLD HEDONIC & DID SAMPLE VIEW
@@ -97,25 +98,26 @@ def run_checks():
             SUM(in_walkshed) AS treated_walkshed_obs,
             SUM(era_pre_construction) AS pre_const_obs,
             SUM(era_anticipation) AS anticipation_obs,
-            SUM(era_revenue_service) AS revenue_obs
+            SUM(era_revenue_service) AS revenue_obs,
+            COUNT(log_area_sqft) AS area_ctrl_obs
         FROM gold.hedonic_sample;
     """).fetchone()
-    obs, walkshed_n, pre_n, ant_n, rev_n = gold_stats
-    print(f"  • Total Modeling Observations: {obs:,}")
+    obs, walkshed_n, pre_n, ant_n, rev_n, area_obs = gold_stats
+    print(f"  • Total Modeling Observations: {obs:,} (with lot-size controls: {area_obs:,})")
     print(f"  • Pre-Construction (2012–2013): {pre_n:,}")
     print(f"  • Anticipation Phase (2014–2017): {ant_n:,}")
-    print(f"  • Revenue Service (2018–2026): {rev_n:,}")
+    print(f"  • Revenue Service (2018+): {rev_n:,}")
     
-    if obs > 0 and pre_n > 0 and ant_n > 0 and rev_n > 0:
-        print("  ✓ Pass: Temporal partitions populated across all policy regimes.")
+    if obs > 0 and pre_n > 0 and ant_n > 0 and rev_n > 0 and area_obs == obs:
+        print("  ✓ Pass: Temporal partitions and structural lot controls populated across all regimes.")
     else:
-        print("  ❌ FAIL: Gold layer missing observation coverage in one or more policy eras.")
+        print("  ❌ FAIL: Gold layer missing observation coverage or lot-size controls.")
         failed_checks += 1
 
     # 5. GOLD MARKET LIQUIDITY & TRANSACTION VELOCITY VIEW
     print("\n[5] Auditing Market Liquidity & Turnover View (gold.transaction_velocity)...")
     
-    # Calculate expected cell count dynamically (physical strata * 15 calendar years)
+    # Calculate expected cell count dynamically (physical strata * distinct transfer years)
     expected_cells = con.execute("""
         WITH strata AS (
             SELECT DISTINCT 
@@ -123,8 +125,13 @@ def run_checks():
                 CASE WHEN dist_to_station_ft <= 2640.0 THEN 1 ELSE 0 END AS in_walkshed, 
                 zoning_category
             FROM silver.parcels_spatial
+        ),
+        yrs AS (
+            SELECT COUNT(DISTINCT sale_year) AS n_yrs
+            FROM silver.sales_standardized
+            WHERE sale_year BETWEEN 2012 AND 2026
         )
-        SELECT COUNT(*) * 15 FROM strata;
+        SELECT (SELECT COUNT(*) FROM strata) * (SELECT n_yrs FROM yrs);
     """).fetchone()[0]
 
     velocity_stats = con.execute("""
@@ -188,6 +195,7 @@ def run_checks():
         print(f"⚠️  VALIDATION FAILED: {failed_checks} check(s) did not pass.")
         print("=" * 75)
         return 1
+
 
 if __name__ == "__main__":
     sys.exit(run_checks())

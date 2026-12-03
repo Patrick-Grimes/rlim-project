@@ -1,6 +1,6 @@
 """
 scripts/models_hedonic.py
-Estimates hedonic gradient, quasi-experimental DiD, and event-study specifications.
+Estimates continuous hedonic gradient, quasi-experimental DiD, and event-study specifications.
 """
 
 from pathlib import Path
@@ -14,6 +14,7 @@ import statsmodels.formula.api as smf
 DB_PATH = "data/transit_warehouse.duckdb"
 OUTPUT_DIR = Path("docs/figures")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
 
 def main():
     print("=" * 75)
@@ -33,6 +34,7 @@ def main():
             nominal_price,
             ppsf_real_2026,
             shape_area_sqft,
+            log_area_sqft,
             calc_acreage,
             dist_to_cbd_miles,
             dist_to_station_meters,
@@ -42,6 +44,7 @@ def main():
             nearest_line,
             nearest_station_name,
             in_walkshed,
+            is_uptown_core,
             is_blue_line,
             is_control_corridor,
             is_red_line,
@@ -50,17 +53,18 @@ def main():
             era_revenue_service
         FROM gold.hedonic_sample
         WHERE nominal_price >= 10000 
-          AND ppsf_real_2026 >= 0.50;
+          AND ppsf_real_2026 >= 0.50
+          AND log_area_sqft IS NOT NULL;
     """).df()
     con.close()
-    print(f"  ✓ Loaded {len(df):,} arms-length transactions.")
+    print(f"  ✓ Loaded {len(df):,} verified parcel transfer observations.")
 
     df['dist_station_km'] = df['dist_to_station_meters'] / 1000.0
 
-    # 1. Model 1: Intra-Corridor Hedonic Gradient
+    # 1. Model 1: Intra-Corridor Hedonic Gradient (with Lot-Size Control)
     print("\n--- Estimating Model 1: Intra-Corridor Hedonic Gradient ---")
     ols_formula = (
-        "log_real_ppsf ~ dist_station_km + dist_to_cbd_miles + "
+        "log_real_ppsf ~ dist_station_km + dist_to_cbd_miles + log_area_sqft + "
         "C(nearest_line) + C(zoning_category, Treatment(reference='SFR')) + C(sale_year)"
     )
     ols_model = smf.ols(ols_formula, data=df).fit(
@@ -69,11 +73,12 @@ def main():
     )
     print(ols_model.summary().tables[1])
 
-    # 2. Model 2: Difference-in-Differences
+    # 2. Model 2: Difference-in-Differences (Northeast BLE vs. Matthews Control, Excl. Uptown Core)
     print("\n--- Estimating Model 2: Difference-in-Differences ---")
     df_did = df[
         (df['nearest_line'].isin(['BLE', 'Control_Matthews'])) & 
-        (df['in_walkshed'] == 1)
+        (df['in_walkshed'] == 1) &
+        (df['is_uptown_core'] == 0)
     ].copy()
 
     df_did['treated'] = (df_did['nearest_line'] == 'BLE').astype(int)
@@ -81,7 +86,7 @@ def main():
     df_did['treated_post'] = df_did['treated'] * df_did['post']
 
     did_formula = (
-        "log_real_ppsf ~ treated + treated_post + dist_to_cbd_miles + "
+        "log_real_ppsf ~ treated + treated_post + dist_to_cbd_miles + log_area_sqft + "
         "C(zoning_category, Treatment(reference='SFR')) + C(sale_year)"
     )
     did_model = smf.ols(did_formula, data=df_did).fit(
@@ -95,7 +100,7 @@ def main():
     event_formula = (
         "log_real_ppsf ~ treated + C(sale_year, Treatment(reference=2017)) + "
         "treated:C(sale_year, Treatment(reference=2017)) + "
-        "dist_to_cbd_miles + C(zoning_category, Treatment(reference='SFR'))"
+        "dist_to_cbd_miles + log_area_sqft + C(zoning_category, Treatment(reference='SFR'))"
     )
     event_model = smf.ols(event_formula, data=df_did).fit(
         cov_type="cluster", 
@@ -125,15 +130,15 @@ def main():
     plt.style.use("seaborn-v0_8-whitegrid")
     fig, ax = plt.subplots(figsize=(11, 6))
 
-    ax.plot(years, coefs, color="#1f77b4", marker="o", linewidth=2.2, label=r"DiD Impact $\delta_\tau$ (Station-Clustered 95% CI)")
+    ax.plot(years, coefs, color="#1f77b4", marker="o", linewidth=2.2, label=r"DiD Differential $\delta_\tau$ (Station-Clustered 95% CI)")
     ax.fill_between(years, ci_lower, ci_upper, color="#1f77b4", alpha=0.18)
 
     ax.axhline(0, color="#333333", linestyle="-", linewidth=0.9, alpha=0.7)
     ax.axvline(2017.5, color="#d9534f", linestyle="--", linewidth=1.8, label="BLE Revenue Service (March 2018)")
     ax.axvspan(2014, 2017.5, color="#f0ad4e", alpha=0.12, label="Funding & Construction Window")
 
-    ax.set_title("Event-Study: Land Capitalization Along LYNX BLE vs. Matthews Control", fontsize=13, fontweight="bold", pad=12)
-    ax.set_xlabel("Transaction Year", fontsize=11, labelpad=8)
+    ax.set_title("Event-Study: Land Valuation Across Transfer Cohorts (LYNX BLE vs. Matthews Control)", fontsize=13, fontweight="bold", pad=12)
+    ax.set_xlabel("Most Recent Deed Transfer Year", fontsize=11, labelpad=8)
     ax.set_ylabel("Treatment Differential: ln(Real PPSF)", fontsize=11, labelpad=8)
     ax.set_xticks(years)
     ax.tick_params(axis="x", rotation=0)
@@ -167,12 +172,13 @@ def main():
 | **Model 2** | Quasi-Experimental DiD | $\\ln(\\text{{Real PPSF}})$ | Treated $\\times$ Post (2018+) | `{did_treat_post:.4f}` | `{did_se:.4f}` | `{did_pval:.4e}` | `{did_pct:+.2f}%` premium |
 
 ### Methodological Summary
-* **Intra-Corridor Variation:** Corridor fixed effects (`C(nearest_line)`) prevent baseline regional differences from biasing the station distance decay parameter.
-* **Macroeconomic Controls:** Calendar year fixed effects (`C(sale_year)`) absorb regional post-2018 economic fluctuations.
+* **Lot-Size & Intra-Corridor Controls:** Controls for log parcel footprint (`ln(shape_area_sqft)`), distance to Charlotte CBD, zoning categories (`SFR`, `MFR`, `OTHER_COMMERCIAL`, `TOD`), and corridor fixed effects (`C(nearest_line)`).
+* **Clean Northeast Treatment Group:** Excludes Uptown core platforms (`7th Station`, `9 Station`) from `BLE` so treatment isolates the 2018 Northeast Extension.
 * **Clustered Inference:** Standard errors are clustered at the station platform level (`nearest_station_name`) to account for localized spatial correlation.
 """
     table_path.write_text(md_content)
     print(f"  ✓ Markdown table generated at: {table_path}")
+
 
 if __name__ == "__main__":
     main()

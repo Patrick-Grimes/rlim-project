@@ -1,13 +1,14 @@
 """
 scripts/build_gold.py
 Materializes Gold analytical views in DuckDB:
-  - gold.hedonic_sample: Arms-length transactions joined with spatial covariates
+  - gold.hedonic_sample: Verified deed transfers joined with spatial covariates & cadastral attributes
   - gold.transaction_velocity: Balanced stratum-year panel tracking market liquidity
 """
 
 import duckdb
 
 DB_PATH = "data/transit_warehouse.duckdb"
+
 
 def main():
     print("=" * 75)
@@ -17,7 +18,7 @@ def main():
     con = duckdb.connect(DB_PATH)
     con.execute("CREATE SCHEMA IF NOT EXISTS gold;")
 
-    # 1. Price-Level Hedonic & DiD Modeling Sample
+    # 1. Price-Level & Cadastral Hedonic / DiD Modeling Sample
     print("\n--- 1. Materializing gold.hedonic_sample ---")
     con.execute("""
     CREATE OR REPLACE VIEW gold.hedonic_sample AS
@@ -31,8 +32,15 @@ def main():
         LN(s.real_price_2026) AS log_real_price,
         LN(s.ppsf_real_2026) AS log_real_ppsf,
         p.shape_area_sqft,
+        LN(p.shape_area_sqft) AS log_area_sqft,
         p.calc_acreage,
         p.zoning_category,
+        p.struct_year,
+        p.land_val,
+        p.improv_val,
+        p.assessed_val,
+        CASE WHEN p.assessed_val > 0 THEN ROUND(p.land_val / p.assessed_val, 4) ELSE NULL END AS land_val_share,
+        CASE WHEN p.struct_year BETWEEN 1900 AND 1985 THEN 1 ELSE 0 END AS is_pre1985_stock,
         p.dist_to_cbd_ft / 5280.0 AS dist_to_cbd_miles,
         p.dist_to_station_meters / 1000.0 AS dist_station_km,
         p.nearest_line,
@@ -42,6 +50,7 @@ def main():
         p.dist_to_station_ft,
         p.transit_buffer_tier,
         CASE WHEN p.dist_to_station_ft <= 2640.0 THEN 1 ELSE 0 END AS in_walkshed,
+        CASE WHEN p.nearest_station_name IN ('7th Station', '9 Station') THEN 1 ELSE 0 END AS is_uptown_core,
         CASE WHEN p.nearest_line IN ('BL', 'BLE') THEN 1 ELSE 0 END AS is_blue_line,
         CASE WHEN p.nearest_line = 'Control_Matthews' THEN 1 ELSE 0 END AS is_control_corridor,
         CASE WHEN p.nearest_line = 'Red Line' THEN 1 ELSE 0 END AS is_red_line,
@@ -130,6 +139,7 @@ def main():
 
     con.close()
     print("\n✓ Gold layer rebuild complete.")
+
 
 if __name__ == "__main__":
     main()

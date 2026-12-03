@@ -26,6 +26,7 @@ DB_PATH = Path("data/transit_warehouse.duckdb")
 OUTPUT_DIR = Path("docs/figures")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
+
 def main():
     con = duckdb.connect(str(DB_PATH), read_only=True)
 
@@ -52,7 +53,7 @@ def main():
         GROUP BY transit_buffer_tier, zoning_category;
     """).df()
 
-    # Panel 3: Hedonic Sample (Sampled to 15k rows to prevent memory crashes)
+    # Panel 3: Hedonic Sample (Sampled to 15k rows to prevent memory spikes)
     df_hedonic = con.execute("""
         SELECT 
             p.parcel_id,
@@ -73,17 +74,18 @@ def main():
         USING SAMPLE 15000;
     """).df()
 
-    # Panel 4: Nominal vs Real CPI 2026
+    # Panel 4: Real Annual Deed Transfer Volume by Corridor (2012–2025)
     df_trends = con.execute("""
         SELECT 
-            sale_year,
-            ROUND(MEDIAN(nominal_price), 0) AS median_nominal,
-            ROUND(MEDIAN(real_price_2026), 0) AS median_real_2026,
+            s.sale_year,
+            p.nearest_line AS corridor,
             COUNT(*) AS transaction_count
-        FROM silver.sales_standardized
-        WHERE nominal_price >= 10000
-        GROUP BY sale_year
-        ORDER BY sale_year ASC;
+        FROM silver.sales_standardized s
+        JOIN silver.parcels_spatial p ON s.parcel_id = p.parcel_id
+        WHERE p.nearest_line IN ('Red Line', 'BL', 'BLE', 'Control_Matthews')
+          AND s.sale_year BETWEEN 2012 AND 2025
+        GROUP BY s.sale_year, p.nearest_line
+        ORDER BY s.sale_year ASC, p.nearest_line;
     """).df()
 
     con.close()
@@ -129,7 +131,6 @@ def main():
         pivot_zoning = df_zoning.pivot(
             index="transit_buffer_tier", columns="zoning_category", values="count"
         ).fillna(0)
-        # Reindex tiers to match urban hierarchy
         present_tiers = [t for t in tier_order if t in pivot_zoning.index]
         pivot_zoning = pivot_zoning.reindex(present_tiers)
         pivot_zoning.plot(
@@ -157,7 +158,6 @@ def main():
             ax=ax3,
             s=22,
         )
-        # Proper semi-log regression: regressing log_real_ppsf linearly on distance
         sns.regplot(
             data=df_hedonic,
             x="dist_to_station_meters",
@@ -167,35 +167,34 @@ def main():
             color="#c0392b",
             line_kws={"linestyle": "--", "linewidth": 2.2, "label": "Semi-Log Hedonic Fit"},
         )
-        ax3.set_title("Hedonic Land Value Gradient vs. Station Proximity", fontweight="bold")
+        ax3.set_title("Assessed Land Value Gradient vs. Station Proximity", fontweight="bold")
         ax3.set_xlabel("Euclidean Distance to Nearest Platform (Meters)")
         ax3.set_ylabel("Natural Log Real PPSF (ln(2026 USD / SqFt))")
         ax3.legend(frameon=True, loc="upper right")
 
-    # Panel 4: Deflation Impact (Nominal vs. Real 2026 Dollars)
+    # Panel 4: Real Annual Deed Transfer Volume by Corridor
     ax4 = axes[1, 1]
     if not df_trends.empty:
-        ax4.plot(
-            df_trends["sale_year"],
-            df_trends["median_real_2026"],
-            marker="o",
-            linewidth=2.2,
-            color="#27ae60",
-            label="Real (2026 BLS Deflated)",
-        )
-        ax4.plot(
-            df_trends["sale_year"],
-            df_trends["median_nominal"],
-            marker="s",
-            linewidth=2.0,
-            linestyle=":",
-            color="#7f8c8d",
-            label="Nominal Recorded",
-        )
-        ax4.set_title("Macro Adjustment: Nominal vs. Real Sales Price", fontweight="bold")
-        ax4.set_xlabel("Transaction Closing Year")
-        ax4.set_ylabel("Median Deed Price (USD)")
-        ax4.yaxis.set_major_formatter(ticker.StrMethodFormatter("${x:,.0f}"))
+        corridor_styles = {
+            "Red Line": ("#d9534f", "Red Line (Planned)"),
+            "BLE": ("#1f77b4", "LYNX BLE (Northeast)"),
+            "BL": ("#2b5c8f", "LYNX Blue Line (South)"),
+            "Control_Matthews": ("#7f8c8d", "Matthews (Control)"),
+        }
+        for line_name, grp in df_trends.groupby("corridor"):
+            color, label = corridor_styles.get(line_name, ("#333333", line_name))
+            ax4.plot(
+                grp["sale_year"],
+                grp["transaction_count"],
+                marker="o",
+                linewidth=2.0,
+                color=color,
+                label=label,
+            )
+        ax4.set_title("Recorded Deed Transfer Activity by Corridor (2012–2025)", fontweight="bold")
+        ax4.set_xlabel("Most Recent Deed Transfer Year")
+        ax4.set_ylabel("Recorded Parcel Transfers")
+        ax4.yaxis.set_major_formatter(ticker.StrMethodFormatter("{x:,.0f}"))
         ax4.legend(frameon=True)
 
     plt.tight_layout(rect=[0, 0.03, 1, 0.95])
@@ -203,6 +202,7 @@ def main():
     plt.savefig(out_file, dpi=300)
     plt.close()
     print(f"✓ Silver summary figure saved to: {out_file}")
+
 
 if __name__ == "__main__":
     main()

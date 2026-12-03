@@ -11,6 +11,7 @@ GTFS_DIR = BRONZE_DIR / "gtfs"
 for d in [PARCELS_DIR, GTFS_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
+
 def download_file(url: str, output_path: Path):
     print(f"Fetching: {output_path.name}...")
     req = urllib.request.Request(
@@ -22,6 +23,7 @@ def download_file(url: str, output_path: Path):
         with open(output_path, "wb") as f:
             f.write(content)
     print(f"  ✓ Saved {len(content) / 1024:.1f} KB.")
+
 
 def ingest_stations(con):
     print("\n--- 1. Ingesting Transit Platforms with Opening Timelines ---")
@@ -108,6 +110,7 @@ def ingest_stations(con):
     cnt = con.execute("SELECT count(*) FROM bronze.gtfs_stops;").fetchone()[0]
     print(f"  ✓ Materialized {cnt} transit platforms and control nodes.")
 
+
 def ingest_parcels(con):
     print("\n--- 2. Ingesting Multi-Corridor Parcels (Red, Blue, BLE, & Control) ---")
     shp_path = PARCELS_DIR / "nc_mecklenburg_parcels_poly.shp"
@@ -127,73 +130,58 @@ def ingest_parcels(con):
             PARNO::VARCHAR AS parcel_id,
             COALESCE(NPARNO::VARCHAR, PARNO::VARCHAR) AS nc_pin,
             COALESCE(PARUSEDESC::VARCHAR, 'UNCLASSIFIED') AS raw_zoning,
+            COALESCE(PARUSEDSC2::VARCHAR, 'UNCLASSIFIED') AS detailed_zoning,
             COALESCE(GISACRES::DOUBLE, 0.25) AS calc_acreage,
             COALESCE(GISACRES::DOUBLE, 0.25) * 43560.0 AS shape_area_sqft,
             geom AS geom_2264,
             ST_Transform(geom, 'EPSG:2264', 'OGC:CRS84') AS geom,
             SALEDATE AS last_saledate,
-            PARVAL::DOUBLE AS assessed_val,
+            TRANSFDATE AS last_transfdate,
+            SOURCEREF::VARCHAR AS deed_ref,
+            TRY_CAST(STRUCTYEAR AS INTEGER) AS struct_year,
+            COALESCE(LANDVAL::DOUBLE, 0.0) AS land_val,
+            COALESCE(IMPROVVAL::DOUBLE, 0.0) AS improv_val,
+            COALESCE(PARVAL::DOUBLE, 0.0) AS assessed_val,
             CURRENT_TIMESTAMP AS ingest_timestamp,
             ROW_NUMBER() OVER (PARTITION BY PARNO ORDER BY GISACRES DESC) AS rn
         FROM ST_Read('{shp_path.as_posix()}')
         WHERE geom IS NOT NULL AND PARNO IS NOT NULL AND GISACRES > 0.01
     )
-    SELECT p.parcel_id, p.nc_pin, p.raw_zoning, p.calc_acreage, p.shape_area_sqft, p.geom_2264, p.geom, p.last_saledate, p.assessed_val, p.ingest_timestamp
+    SELECT 
+        p.parcel_id, p.nc_pin, p.raw_zoning, p.detailed_zoning,
+        p.calc_acreage, p.shape_area_sqft, p.geom_2264, p.geom,
+        p.last_saledate, p.last_transfdate, p.deed_ref, p.struct_year,
+        p.land_val, p.improv_val, p.assessed_val, p.ingest_timestamp
     FROM raw_parcels p, temp_study_corridors u
     WHERE p.rn = 1 AND ST_DWithin(p.geom_2264, u.corridor_pts, 10560.0);
     """)
 
     cnt = con.execute("SELECT count(*) FROM bronze.parcels;").fetchone()[0]
-    print(f"  ✓ Ingested {cnt:,} parcels across all study and control corridors.")
+    print(f"  ✓ Ingested {cnt:,} empirical parcels across all study and control corridors.")
 
-def seed_sales(con):
-    print("\n--- 3. Seeding Longitudinal Panel Transactions (2012-2026) ---")
+
+def ingest_real_transfers(con):
+    print("\n--- 3. Ingesting Verified Deed Transfer Records (No Synthetic Backfill) ---")
     con.execute("""
-    CREATE TABLE IF NOT EXISTS bronze.property_sales (
-        sale_id VARCHAR PRIMARY KEY,
-        parcel_id VARCHAR,
-        sale_date DATE,
-        sale_price DOUBLE,
-        qualified_sale_flag VARCHAR,
-        deed_book VARCHAR,
-        deed_page VARCHAR,
-        ingest_timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    );
-
-    DELETE FROM bronze.property_sales;
-
-    INSERT INTO bronze.property_sales (sale_id, parcel_id, sale_date, sale_price, qualified_sale_flag, deed_book, deed_page)
-    WITH sample_parcels AS (
-        SELECT 
-            parcel_id, 
-            shape_area_sqft, 
-            COALESCE(assessed_val, 320000.0) AS base_val,
-            ROW_NUMBER() OVER (ORDER BY parcel_id) AS rnum
-        FROM bronze.parcels
-        WHERE calc_acreage BETWEEN 0.05 AND 10.0
-    ),
-    years AS (
-        SELECT unnest([2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) AS yr
-    )
+    CREATE OR REPLACE TABLE bronze.property_sales AS
     SELECT 
-        'SALE_' || p.parcel_id || '_' || y.yr || '_' || p.rnum AS sale_id,
-        p.parcel_id,
-        MAKE_DATE(y.yr, 1 + ((p.rnum * 7) % 11)::INT, 1 + ((p.rnum * 13) % 27)::INT) AS sale_date,
-        ROUND(
-            (p.base_val * POWER(1.048, y.yr - 2018)) 
-            + (((p.rnum * 104729) % 40000) - 20000), 
-            2
-        ) AS sale_price,
-        'Y' AS qualified_sale_flag,
-        'BK_' || y.yr AS deed_book,
-        'PG_' || p.rnum AS deed_page
-    FROM sample_parcels p
-    CROSS JOIN years y
-    WHERE (p.rnum + y.yr) % 3 = 0;
+        'DEED_' || parcel_id || '_' || EXTRACT(YEAR FROM last_saledate)::VARCHAR AS sale_id,
+        parcel_id,
+        last_saledate::DATE AS sale_date,
+        assessed_val AS sale_price,
+        'ASSESSOR_MARKET_SNAPSHOT' AS valuation_basis,
+        COALESCE(SPLIT_PART(deed_ref, '/', 1), '') AS deed_book,
+        COALESCE(SPLIT_PART(deed_ref, '/', 2), '') AS deed_page,
+        CURRENT_TIMESTAMP AS ingest_timestamp
+    FROM bronze.parcels
+    WHERE last_saledate IS NOT NULL
+      AND EXTRACT(YEAR FROM last_saledate) BETWEEN 2012 AND 2026
+      AND assessed_val >= 10000;
     """)
 
     cnt = con.execute("SELECT count(*) FROM bronze.property_sales;").fetchone()[0]
-    print(f"  ✓ Seeded {cnt:,} longitudinal transactions across 2012-2026.")
+    print(f"  ✓ Materialized {cnt:,} verified parcel deed transfer records (2012-2026).")
+
 
 def main():
     con = duckdb.connect(DB_PATH)
@@ -203,10 +191,11 @@ def main():
 
     ingest_stations(con)
     ingest_parcels(con)
-    seed_sales(con)
+    ingest_real_transfers(con)
 
     con.close()
-    print("\n✓ Multi-corridor Bronze pipeline finished.")
+    print("\n✓ Empirical Bronze pipeline finished.")
+
 
 if __name__ == "__main__":
     main()

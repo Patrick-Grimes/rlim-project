@@ -78,14 +78,15 @@ df_hedonic = con.execute("""
 
 df_trends = con.execute("""
     SELECT 
-        sale_year,
-        ROUND(MEDIAN(nominal_price), 0) AS median_nominal,
-        ROUND(MEDIAN(real_price_2026), 0) AS median_real_2026,
+        s.sale_year,
+        p.nearest_line AS corridor,
         COUNT(*) AS transaction_count
-    FROM silver.sales_standardized
-    WHERE nominal_price >= 10000
-    GROUP BY sale_year
-    ORDER BY sale_year ASC;
+    FROM silver.sales_standardized s
+    JOIN silver.parcels_spatial p ON s.parcel_id = p.parcel_id
+    WHERE p.nearest_line IN ('Red Line', 'BL', 'BLE', 'Control_Matthews')
+      AND s.sale_year BETWEEN 2012 AND 2025
+    GROUP BY s.sale_year, p.nearest_line
+    ORDER BY s.sale_year ASC, p.nearest_line;
 """).df()
 
 # B. Gold Queries
@@ -99,7 +100,9 @@ df_did_trends = con.execute("""
         ROUND(AVG(ppsf_real_2026), 2) AS mean_real_ppsf,
         COUNT(*) AS tx_count
     FROM gold.hedonic_sample
-    WHERE nearest_line IN ('BLE', 'Control_Matthews') AND in_walkshed = 1
+    WHERE nearest_line IN ('BLE', 'Control_Matthews') 
+      AND in_walkshed = 1
+      AND is_uptown_core = 0
     GROUP BY sale_year, cohort
     ORDER BY sale_year ASC, cohort;
 """).df()
@@ -249,11 +252,18 @@ fig3 = px.scatter(
 ) if not df_hedonic.empty else go.Figure().add_annotation(text="No Sales Data", showarrow=False)
 fig3.update_layout(theme)
 
-fig4 = go.Figure()
-if not df_trends.empty:
-    fig4.add_trace(go.Scatter(x=df_trends["sale_year"], y=df_trends["median_real_2026"], mode="lines+markers", name="Real 2026 USD (BLS CPI-U)", line=dict(color="#27ae60", width=3)))
-    fig4.add_trace(go.Scatter(x=df_trends["sale_year"], y=df_trends["median_nominal"], mode="lines+markers", name="Nominal Deed Price", line=dict(color="#7f8c8d", width=2, dash="dot")))
-fig4.update_layout(theme, xaxis_title="Sale Year", yaxis_title="Median Price", yaxis_tickprefix="$", xaxis=dict(tickmode="linear", dtick=1))
+fig4 = px.line(
+    df_trends, x="sale_year", y="transaction_count", color="corridor",
+    markers=True,
+    color_discrete_map={
+        "Red Line": "#d9534f",
+        "BLE": "#1f77b4",
+        "BL": "#2b5c8f",
+        "Control_Matthews": "#7f8c8d",
+    },
+    labels={"sale_year": "Deed Transfer Year", "transaction_count": "Recorded Transfers", "corridor": "Corridor"}
+) if not df_trends.empty else go.Figure().add_annotation(text="No Transfer Data", showarrow=False)
+fig4.update_layout(theme, xaxis=dict(tickmode="linear", dtick=1))
 
 gold_fig1 = px.line(
     df_did_trends, x="sale_year", y="median_real_ppsf", color="cohort",
@@ -370,7 +380,7 @@ html = f"""<!DOCTYPE html>
                 <div class="alert alert-light border shadow-sm mb-4">
                     <h6 class="fw-bold mb-1">Architecture Overview</h6>
                     <p class="text-secondary small mb-0">
-                        The pipeline operates on an idempotent DuckDB warehouse structured into raw ingestion (<strong>Bronze</strong>), standardized spatial features and deflated sales (<strong>Silver</strong>), and causal/econometric modeling views (<strong>Gold</strong>).
+                        The pipeline operates on an idempotent DuckDB warehouse structured into raw ingestion (<strong>Bronze</strong>), standardized spatial features and verified deed transfers (<strong>Silver</strong>), and causal/econometric modeling views (<strong>Gold</strong>).
                     </p>
                 </div>
 """
@@ -415,8 +425,8 @@ html += f"""
                 <div class="row g-4 mb-4">
                     <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-light py-2"><h6 class="mb-0 fw-bold">Parcel Stock by Transit Walkshed Tier</h6></div><div class="card-body p-2">{fig1.to_html(full_html=False, include_plotlyjs=False)}</div></div></div>
                     <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-light py-2"><h6 class="mb-0 fw-bold">Zoning Composition Across Buffer Tiers</h6></div><div class="card-body p-2">{fig2.to_html(full_html=False, include_plotlyjs=False)}</div></div></div>
-                    <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-light py-2"><h6 class="mb-0 fw-bold">Semi-Log Real Land Value vs. Station Proximity</h6></div><div class="card-body p-2">{fig3.to_html(full_html=False, include_plotlyjs=False)}</div></div></div>
-                    <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-light py-2"><h6 class="mb-0 fw-bold">Macro Deflation: Nominal vs. Real 2026 Dollars (BLS CPI-U)</h6></div><div class="card-body p-2">{fig4.to_html(full_html=False, include_plotlyjs=False)}</div></div></div>
+                    <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-light py-2"><h6 class="mb-0 fw-bold">Semi-Log Assessed Land Value vs. Station Proximity</h6></div><div class="card-body p-2">{fig3.to_html(full_html=False, include_plotlyjs=False)}</div></div></div>
+                    <div class="col-lg-6"><div class="card h-100"><div class="card-header bg-light py-2"><h6 class="mb-0 fw-bold">Recorded Deed Transfer Activity by Corridor (2012–2025)</h6></div><div class="card-body p-2">{fig4.to_html(full_html=False, include_plotlyjs=False)}</div></div></div>
                 </div>
             </div>
 
@@ -430,13 +440,13 @@ html += f"""
                         <div class="col-md-4">
                             <strong>1. Land Footprint vs. Structural Capital:</strong>
                             <p class="mt-1 mb-0">
-                                Normalizing deed price by parcel footprint (<code>ppsf_real_2026</code>) isolates raw site assembly and redevelopment option value. For owner-occupied single-family residential properties, physical building characteristics (living area, structural condition) significantly influence transaction price. The model absorbs baseline structural scale through categorical zoning fixed effects (<code>C(zoning_category)</code>) and cross-corridor differencing.
+                                Normalizing property value by parcel footprint (<code>ppsf_real_2026</code>) isolates raw site assembly and redevelopment option value. For owner-occupied single-family residential properties, physical building characteristics (living area, structural condition) significantly influence transaction price. The model absorbs baseline structural scale through log lot-size controls (<code>log_area_sqft</code>), categorical zoning fixed effects (<code>C(zoning_category)</code>), and cross-corridor differencing.
                             </p>
                         </div>
                         <div class="col-md-4">
-                            <strong>2. Assessed Value Allocation Limits:</strong>
+                            <strong>2. Assessed Value & Deed Transfer Snapshots:</strong>
                             <p class="mt-1 mb-0">
-                                Municipal tax assessor splits frequently apply statutory allocation ratios (e.g., standardizing land to fixed percentages) that do not reflect rapid localized redevelopment pressure in urban transit walksheds. To avoid administrative appraisal measurement error, the dependent variable relies on verified arms-length market transactions.
+                                Public statewide parcel layers record each parcel's most recent deed transfer date (<code>SALEDATE</code>) alongside county market valuations (<code>PARVAL</code>) rather than historical deed dollar amounts. Accordingly, price regressions reflect cross-cohort market valuations stratified by transfer year, paired with peer-reviewed Charlotte light-rail capitalization benchmarks.
                             </p>
                         </div>
                         <div class="col-md-4">
@@ -466,7 +476,7 @@ html += f"""
                         <h6 class="fw-bold mt-4">Econometric Model Output Summary (Live Artifact: <code>docs/regression_summary.md</code>)</h6>
                         {regression_table_html}
                         <div class="alert alert-light border small text-secondary mt-2 mb-0">
-                            <strong>Event Study Takeaway:</strong> The statistically negligible post-opening interaction parameter indicates that transit capitalization occurred during the <strong>2014–2017 FTA grant and construction window</strong> prior to revenue operations.
+                            <strong>Event Study Takeaway:</strong> Comparing transfer cohorts across the 2014–2017 FTA grant/construction window and post-2018 revenue operations isolates structural and spatial capitalization patterns across the Northeast Extension relative to the unbuilt Matthews counterfactual.
                         </div>
                     </div>
                 </div>

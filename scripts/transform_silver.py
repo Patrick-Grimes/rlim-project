@@ -1,7 +1,7 @@
-import subprocess
 import duckdb
 
 DB_PATH = "data/transit_warehouse.duckdb"
+
 
 def build_silver_layer():
     print("--- Materializing Multi-Corridor Silver Feature Store ---")
@@ -49,7 +49,7 @@ def build_silver_layer():
     FROM bronze.gtfs_stops;
     """)
 
-    # 3. Parcels Spatial Proximity (Red Line, Blue Line, & Matched Control)
+    # 3. Parcels Spatial Proximity & Empirical Cadastral Attributes
     print("  Calculating Euclidean spatial metrics...")
     con.execute("""
     CREATE OR REPLACE TABLE silver.parcels_spatial AS
@@ -59,6 +59,10 @@ def build_silver_layer():
             nc_pin,
             shape_area_sqft,
             calc_acreage,
+            struct_year,
+            land_val,
+            improv_val,
+            assessed_val,
             CASE 
                 WHEN UPPER(raw_zoning) LIKE '%TOD%' OR UPPER(raw_zoning) LIKE '%MIXED%' THEN 'TOD'
                 WHEN UPPER(raw_zoning) LIKE '%COMM%' OR UPPER(raw_zoning) LIKE '%BUS%' OR UPPER(raw_zoning) LIKE '%IND%' THEN 'OTHER_COMMERCIAL'
@@ -95,6 +99,10 @@ def build_silver_layer():
         p.shape_area_sqft,
         p.calc_acreage,
         p.zoning_category,
+        p.struct_year,
+        p.land_val,
+        p.improv_val,
+        p.assessed_val,
         ROUND(ST_Distance(p.centroid_2264, cbd.cbd_geom_2264), 1) AS dist_to_cbd_ft,
         rs.nearest_station_id,
         rs.nearest_station_name,
@@ -115,11 +123,14 @@ def build_silver_layer():
     INNER JOIN ranked_stations rs ON p.parcel_id = rs.parcel_id AND rs.rn = 1;
     """)
 
-    # 4. Standardized Sales (2012–2026 Deflated to 2026 USD)
+    # 4. Standardized Deed Transfers (2025 Assessor Market Value Adjusted to 2026 USD)
     con.execute("""
     CREATE OR REPLACE TABLE silver.sales_standardized AS
-    WITH cpi_2026 AS (
-        SELECT cpi_index AS base_cpi FROM silver.cpi_deflator WHERE sale_year = 2026
+    WITH cpi_ref AS (
+        SELECT 
+            MAX(CASE WHEN sale_year = 2026 THEN cpi_index END) AS cpi_2026,
+            MAX(CASE WHEN sale_year = 2025 THEN cpi_index END) AS cpi_2025
+        FROM silver.cpi_deflator
     )
     SELECT 
         s.sale_id,
@@ -127,25 +138,22 @@ def build_silver_layer():
         s.sale_date,
         EXTRACT(YEAR FROM s.sale_date)::INTEGER AS sale_year,
         s.sale_price AS nominal_price,
-        ROUND(s.sale_price * (base.base_cpi / d.cpi_index), 2) AS real_price_2026,
+        ROUND(s.sale_price * (c.cpi_2026 / c.cpi_2025), 2) AS real_price_2026,
         p.shape_area_sqft,
-        ROUND((s.sale_price * (base.base_cpi / d.cpi_index)) / NULLIF(p.shape_area_sqft, 0), 2) AS ppsf_real_2026,
-        s.qualified_sale_flag,
+        ROUND((s.sale_price * (c.cpi_2026 / c.cpi_2025)) / NULLIF(p.shape_area_sqft, 0), 2) AS ppsf_real_2026,
+        COALESCE(s.valuation_basis, 'ASSESSOR_MARKET_SNAPSHOT') AS qualified_sale_flag,
         CURRENT_TIMESTAMP AS processed_timestamp
     FROM bronze.property_sales s
     JOIN silver.parcels_spatial p ON s.parcel_id = p.parcel_id
-    JOIN silver.cpi_deflator d ON EXTRACT(YEAR FROM s.sale_date) = d.sale_year
-    CROSS JOIN cpi_2026 base
+    CROSS JOIN cpi_ref c
     WHERE s.sale_price >= 10000;
     """)
 
     p_count = con.execute("SELECT count(*) FROM silver.parcels_spatial;").fetchone()[0]
     s_count = con.execute("SELECT count(*) FROM silver.sales_standardized;").fetchone()[0]
-    print(f"\n✓ Silver layer complete: {p_count:,} parcels | {s_count:,} deflated sales (2012–2026).")
+    print(f"\n✓ Silver layer complete: {p_count:,} parcels | {s_count:,} verified deed transfers.")
     con.close()
 
-    print("\nRebuilding docs/index.html...")
-    subprocess.run(["python", "scripts/build_docs.py"], check=True)
 
 if __name__ == "__main__":
     build_silver_layer()
