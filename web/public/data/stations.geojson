@@ -1,0 +1,736 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.87928544593953,
+          35.13491553617852
+        ]
+      },
+      "properties": {
+        "stop_id": "ARWW",
+        "stop_name": "ARWW Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.88918266882153,
+          35.108948195990536
+        ]
+      },
+      "properties": {
+        "stop_id": "I485S",
+        "stop_name": "I485S Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.84192184341393,
+          35.22686421692851
+        ]
+      },
+      "properties": {
+        "stop_id": "7th",
+        "stop_name": "7th Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.8385099271139,
+          35.2295268249927
+        ]
+      },
+      "properties": {
+        "stop_id": "7th",
+        "stop_name": "7th Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.84541236970189,
+          35.22032011891027
+        ]
+      },
+      "properties": {
+        "stop_id": "BKV",
+        "stop_name": "BKV Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.87820025404831,
+          35.19141824475922
+        ]
+      },
+      "properties": {
+        "stop_id": "SCB",
+        "stop_name": "SCB Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.77382405255295,
+          35.255638972566665
+        ]
+      },
+      "properties": {
+        "stop_id": "OLDC",
+        "stop_name": "OLDC Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.79208552149777,
+          35.25292829834103
+        ]
+      },
+      "properties": {
+        "stop_id": "SUG",
+        "stop_name": "SUG Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.88170695451596,
+          35.178646954368354
+        ]
+      },
+      "properties": {
+        "stop_id": "WDL",
+        "stop_name": "WDL Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.82569302197162,
+          35.23466322924581
+        ]
+      },
+      "properties": {
+        "stop_id": "PKW",
+        "stop_name": "PKW Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.73676510699597,
+          35.321301826812324
+        ]
+      },
+      "properties": {
+        "stop_id": "UNC Charlotte",
+        "stop_name": "UNC Charlotte Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.75553004827387,
+          35.29826063863129
+        ]
+      },
+      "properties": {
+        "stop_id": "MCC",
+        "stop_name": "MCC Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.77569624070239,
+          35.26049228233578
+        ]
+      },
+      "properties": {
+        "stop_id": "OLDC",
+        "stop_name": "OLDC Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.815484190134,
+          35.242188014106866
+        ]
+      },
+      "properties": {
+        "stop_id": "25",
+        "stop_name": "25 Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.80740794718817,
+          35.24957388151936
+        ]
+      },
+      "properties": {
+        "stop_id": "36",
+        "stop_name": "36 Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.8518816864212,
+          35.21810059332877
+        ]
+      },
+      "properties": {
+        "stop_id": "CAR",
+        "stop_name": "CAR Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.84078850828585,
+          35.22436786308476
+        ]
+      },
+      "properties": {
+        "stop_id": "CTC",
+        "stop_name": "CTC Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.76056633680406,
+          35.28739379020895
+        ]
+      },
+      "properties": {
+        "stop_id": "UVC",
+        "stop_name": "UVC Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.88185441731943,
+          35.14950150728479
+        ]
+      },
+      "properties": {
+        "stop_id": "ARCH",
+        "stop_name": "ARCH Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.81146700448092,
+          35.241700361563346
+        ]
+      },
+      "properties": {
+        "stop_id": "25",
+        "stop_name": "25 Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.86674160597396,
+          35.20075851092181
+        ]
+      },
+      "properties": {
+        "stop_id": "NBN",
+        "stop_name": "NBN Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.83211655858928,
+          35.23041532592777
+        ]
+      },
+      "properties": {
+        "stop_id": "9",
+        "stop_name": "9 Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.85484607048592,
+          35.216476181828135
+        ]
+      },
+      "properties": {
+        "stop_id": "BLD",
+        "stop_name": "BLD Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.86298464396918,
+          35.21011208034983
+        ]
+      },
+      "properties": {
+        "stop_id": "EAWT",
+        "stop_name": "EAWT Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.76386950684655,
+          35.29062706690373
+        ]
+      },
+      "properties": {
+        "stop_id": "University City Blvd",
+        "stop_name": "University City Blvd Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.74874457206259,
+          35.31254957775364
+        ]
+      },
+      "properties": {
+        "stop_id": "JWC",
+        "stop_name": "JWC Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.76592825770655,
+          35.28060024522291
+        ]
+      },
+      "properties": {
+        "stop_id": "TMH",
+        "stop_name": "TMH Station",
+        "line_name": "BLE",
+        "is_planned": false,
+        "opening_year": 2018
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.87970803656346,
+          35.16379292516914
+        ]
+      },
+      "properties": {
+        "stop_id": "TYV",
+        "stop_name": "TYV Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.83764321849156,
+          35.23217025200641
+        ]
+      },
+      "properties": {
+        "stop_id": "9",
+        "stop_name": "9 Station",
+        "line_name": "BL",
+        "is_planned": false,
+        "opening_year": 2007
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.8268,
+          35.5312
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_MT_MOURNE",
+        "stop_name": "Mount Mourne",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.8431,
+          35.4993
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_DAVIDSON",
+        "stop_name": "Davidson",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.8602,
+          35.4805
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_CORNELIUS",
+        "stop_name": "Cornelius",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.868,
+          35.4495
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_SAM_FURR",
+        "stop_name": "Sam Furr",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.8435,
+          35.4102
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_HUNTERSVILLE",
+        "stop_name": "Huntersville",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.845,
+          35.378
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_HAMBRIGHT",
+        "stop_name": "Hambright",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.835,
+          35.352
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_EASTFIELD",
+        "stop_name": "Eastfield",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.838,
+          35.318
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_HARRIS",
+        "stop_name": "Harris",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.805,
+          35.284
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_DERITA",
+        "stop_name": "Derita",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.823,
+          35.248
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_CAMP_NORTH_END",
+        "stop_name": "Camp North End",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.849,
+          35.23
+        ]
+      },
+      "properties": {
+        "stop_id": "RL_GATEWAY",
+        "stop_name": "Charlotte Gateway Station",
+        "line_name": "Red Line",
+        "is_planned": true,
+        "opening_year": 2032
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.7225,
+          35.1167
+        ]
+      },
+      "properties": {
+        "stop_id": "CTRL_MATTHEWS",
+        "stop_name": "Matthews Town Center",
+        "line_name": "Control_Matthews",
+        "is_planned": true,
+        "opening_year": 9999
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.7511,
+          35.1632
+        ]
+      },
+      "properties": {
+        "stop_id": "CTRL_IDLEWILD",
+        "stop_name": "Idlewild Independence",
+        "line_name": "Control_Matthews",
+        "is_planned": true,
+        "opening_year": 9999
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.7562,
+          35.2031
+        ]
+      },
+      "properties": {
+        "stop_id": "CTRL_EASTLAND",
+        "stop_name": "Eastland Mall Node",
+        "line_name": "Control_Matthews",
+        "is_planned": true,
+        "opening_year": 9999
+      }
+    }
+  ]
+}
