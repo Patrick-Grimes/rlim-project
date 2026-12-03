@@ -13,6 +13,8 @@ data/bronze/gtfs/*.zip
 /data/
 *.duckdb
 *.geojson
+# Allow website station geometry drop-ins under web/public/data/
+!web/public/data/*.geojson
 
 # Ignore large spatial raw files & DuckDB binaries
 data/bronze/
