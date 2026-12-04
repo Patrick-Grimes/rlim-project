@@ -1,4 +1,4 @@
-import { promises as fs } from "fs";
+import { existsSync, promises as fs } from "fs";
 import path from "path";
 import type {
   CorridorTransferRow,
@@ -22,7 +22,21 @@ export {
   isMountMourne,
 } from "@/lib/types";
 
-const root = process.cwd();
+/**
+ * Resolve the Next app root (`web/`) even when the process was started from the
+ * monorepo root. `process.cwd()` alone 500s the homepage in that case because
+ * loaders look for `public/data` / `content` next to cwd.
+ */
+function resolveWebRoot(): string {
+  const cwd = process.cwd();
+  const marker = path.join("public", "data", "red_line_summary.json");
+  if (existsSync(path.join(cwd, marker))) return cwd;
+  const nested = path.join(cwd, "web");
+  if (existsSync(path.join(nested, marker))) return nested;
+  return cwd;
+}
+
+const root = resolveWebRoot();
 const dataDir = path.join(root, "public", "data");
 const contentDir = path.join(root, "content");
 
