@@ -34,8 +34,9 @@ body {
   }
 }
 
-/* Leaflet default icon path fix is handled via divIcon; ensure map panes fill container */
+/* Leaflet: inherit type, keep panes below sticky nav, soft editorial corners */
 .leaflet-container {
   font: inherit;
   z-index: 0;
+  border-radius: 0.125rem;
 }

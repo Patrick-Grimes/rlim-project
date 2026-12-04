@@ -1,26 +1,31 @@
+import ChapterKicker from "@/components/ChapterKicker";
 import { getLiterature } from "@/lib/data";
 
 type EvidenceSectionProps = {
   /** Use page-level h1 on dedicated routes; keep h2 on the scroll homepage. */
   standalone?: boolean;
+  chapter?: string;
 };
 
 export default async function EvidenceSection({
   standalone = false,
+  chapter,
 }: EvidenceSectionProps) {
   const studies = await getLiterature();
   const Title = standalone ? "h1" : "h2";
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-3">
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#1D4ED8]">
-          Peer-reviewed evidence
-        </p>
-        <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-4xl">
+    <div className="space-y-10 sm:space-y-12">
+      <header className="max-w-3xl space-y-4">
+        <ChapterKicker
+          chapter={chapter}
+          label="Peer-reviewed evidence"
+          accent="cobalt"
+        />
+        <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-4xl lg:text-[2.65rem]">
           Charlotte LYNX Blue Line
         </Title>
-        <p className="max-w-2xl text-base leading-relaxed text-slate-600">
+        <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
           Econometric findings from Charlotte&apos;s existing light-rail
           corridor inform Red Line station-area policy. These studies measure
           capitalization around the Blue Line — they are not causal forecasts
@@ -28,42 +33,46 @@ export default async function EvidenceSection({
         </p>
       </header>
 
-      <div className="grid gap-6">
-        {studies.map((study) => (
+      <div className="grid gap-8 sm:gap-10">
+        {studies.map((study, i) => (
           <article
             key={study.id}
-            className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+            className="border-t border-slate-200 pt-8 first:border-t-0 first:pt-0"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-sm text-slate-500">
+              <div className="max-w-3xl">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
+                  <span className="tabular-nums text-[#1D4ED8]/80">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mx-2 text-slate-300">·</span>
                   {study.authors} · {study.year}
                 </p>
-                <h3 className="mt-1 font-serif text-xl font-semibold text-slate-800">
+                <h3 className="mt-2 font-serif text-xl font-semibold tracking-tight text-slate-800 sm:text-2xl">
                   {study.title}
                 </h3>
                 <p className="mt-1 text-sm italic text-slate-500">
                   {study.journal}
                 </p>
               </div>
-              <span className="rounded-md bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8]">
+              <span className="rounded-sm bg-[#EFF6FF] px-2.5 py-1 text-xs font-semibold tracking-wide text-[#1D4ED8]">
                 {study.corridor}
               </span>
             </div>
 
-            <p className="mt-4 inline-block rounded-md bg-slate-50 px-3 py-1.5 text-sm font-medium text-slate-800">
+            <p className="mt-5 inline-block border-l-2 border-[#1D4ED8]/40 pl-3 text-sm font-medium text-slate-800 sm:text-[0.95rem]">
               {study.headline_metric}
             </p>
 
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
               {study.summary}
             </p>
 
-            <div className="mt-4 border-l-2 border-[#B91C1C] pl-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#B91C1C]">
+            <div className="mt-5 max-w-3xl border-l-2 border-[#B91C1C] pl-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B91C1C]">
                 Red Line implication
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-700">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-700 sm:text-[0.95rem]">
                 {study.red_line_implication}
               </p>
             </div>

@@ -5,50 +5,60 @@ import PolicySection from "@/components/sections/PolicySection";
 import ReferencesSection from "@/components/sections/ReferencesSection";
 
 /**
- * Editorial single-page scroll: Overview → Evidence → Red Line Data → Policy → References.
- * Dedicated routes (/evidence, /explorer, /policy, /references) remain available.
+ * Editorial single-page scroll inspired by Maglr longform reports:
+ * chapter rhythm, sticky section nav, light civic palette.
  */
 export default function HomePage() {
   return (
-    <div className="space-y-0">
+    <div>
       <section
         id="overview"
         aria-label="Overview"
-        className="scroll-mt-[7.5rem] border-b border-slate-200/80 pb-16 sm:scroll-mt-[8.5rem] sm:pb-20"
+        className="scroll-mt-[6.75rem] border-b border-slate-200/70 bg-[linear-gradient(180deg,#FFFFFF_0%,#FAFAFA_55%,#F8FAFC_100%)] sm:scroll-mt-[7.25rem]"
       >
-        <HeroOverview scrollMode />
+        <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-8">
+          <HeroOverview scrollMode chapter="01" />
+        </div>
       </section>
 
       <section
         id="evidence"
         aria-label="Evidence"
-        className="scroll-mt-[7.5rem] border-b border-slate-200/80 py-16 sm:scroll-mt-[8.5rem] sm:py-20"
+        className="scroll-mt-[6.75rem] border-b border-slate-200/70 bg-white sm:scroll-mt-[7.25rem]"
       >
-        <EvidenceSection />
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+          <EvidenceSection chapter="02" />
+        </div>
       </section>
 
       <section
         id="data"
         aria-label="Red Line Data"
-        className="scroll-mt-[7.5rem] border-b border-slate-200/80 py-16 sm:scroll-mt-[8.5rem] sm:py-20"
+        className="scroll-mt-[6.75rem] border-b border-slate-200/70 bg-[#F8FAFC] sm:scroll-mt-[7.25rem]"
       >
-        <DataSection />
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+          <DataSection chapter="03" />
+        </div>
       </section>
 
       <section
         id="policy"
         aria-label="Policy Brief"
-        className="scroll-mt-[7.5rem] border-b border-slate-200/80 py-16 sm:scroll-mt-[8.5rem] sm:py-20"
+        className="scroll-mt-[6.75rem] border-b border-slate-200/70 bg-white sm:scroll-mt-[7.25rem]"
       >
-        <PolicySection />
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+          <PolicySection chapter="04" />
+        </div>
       </section>
 
       <section
         id="references"
         aria-label="References"
-        className="scroll-mt-[7.5rem] pt-16 sm:scroll-mt-[8.5rem] sm:pt-20"
+        className="scroll-mt-[6.75rem] bg-[#FAFAFA] sm:scroll-mt-[7.25rem]"
       >
-        <ReferencesSection />
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+          <ReferencesSection chapter="05" />
+        </div>
       </section>
     </div>
   );

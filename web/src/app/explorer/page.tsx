@@ -1,5 +1,10 @@
+import PageShell from "@/components/PageShell";
 import DataSection from "@/components/sections/DataSection";
 
 export default function ExplorerPage() {
-  return <DataSection standalone />;
+  return (
+    <PageShell>
+      <DataSection standalone />
+    </PageShell>
+  );
 }

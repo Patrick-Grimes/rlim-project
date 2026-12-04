@@ -1,3 +1,4 @@
+import ChapterKicker from "@/components/ChapterKicker";
 import {
   getRedLineStations,
   getRedLineSummary,
@@ -13,10 +14,12 @@ function formatNumber(n: number): string {
 type HeroOverviewProps = {
   /** When true, CTAs jump to in-page sections instead of dedicated routes. */
   scrollMode?: boolean;
+  chapter?: string;
 };
 
 export default async function HeroOverview({
   scrollMode = false,
+  chapter,
 }: HeroOverviewProps) {
   const [summary, stations] = await Promise.all([
     getRedLineSummary(),
@@ -28,63 +31,71 @@ export default async function HeroOverview({
   const evidenceHref = scrollMode ? "#evidence" : "/evidence";
 
   return (
-    <div className="space-y-12">
-      <section className="space-y-5">
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#B91C1C]">
-          Public awareness · Policy research
-        </p>
-        <h1 className="max-w-3xl font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-4xl lg:text-5xl">
+    <div className="space-y-14 sm:space-y-16">
+      <header className="max-w-3xl space-y-6">
+        <ChapterKicker
+          chapter={chapter}
+          label="Public awareness · Policy research"
+          accent="crimson"
+        />
+        <h1 className="font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-slate-800 sm:text-5xl lg:text-[3.35rem]">
           Red Line Impact Model
         </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-slate-600">
+        <p className="max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">
           Corridor exposure and land policy along Charlotte&apos;s proposed CATS
           Red Line — pairing peer-reviewed LYNX Blue Line evidence with empirical
           walkshed metrics, not speculative price forecasts.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 pt-1">
           <a
             href={dataHref}
-            className="inline-flex items-center rounded-md bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#991B1B]"
+            className="inline-flex items-center rounded-md bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#991B1B]"
           >
             {scrollMode ? "View Red Line data" : "Open corridor explorer"}
           </a>
           <a
             href={evidenceHref}
-            className="inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex items-center rounded-md border border-slate-300/90 bg-white/80 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white"
           >
             Blue Line evidence
           </a>
         </div>
-      </section>
+      </header>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard
+      <div className="grid gap-8 border-y border-slate-200/90 py-8 sm:grid-cols-3 sm:gap-6 sm:py-10">
+        <StatBlock
           label="Half-mile walkshed parcels"
           value={formatNumber(summary.half_mi_parcels)}
           hint={`of ${formatNumber(summary.total_corridor_parcels)} corridor parcels`}
         />
-        <StatCard
+        <StatBlock
           label="Half-mile acres"
           value={formatNumber(summary.half_mi_acres)}
           hint={`${formatNumber(summary.quarter_mi_parcels)} parcels within 0.25 mi`}
         />
-        <StatCard
+        <StatBlock
           label="Assessed market value"
           value={`$${summary.half_mi_assessed_billions.toFixed(2)}B`}
           hint={`${summary.half_mi_pct_pre1985}% of walkshed stock pre-1985`}
         />
-      </section>
+      </div>
 
-      <section className="space-y-4">
-        <h2 className="font-serif text-2xl font-semibold text-slate-800">
-          Why now
-        </h2>
-        <div className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <section className="space-y-6">
+        <div className="max-w-2xl space-y-2">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.75rem]">
+            Why now
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-500">
+            Evidence first, then exposure metrics — before any speculative Red
+            Line price narrative.
+          </p>
+        </div>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="space-y-3 border-l-2 border-[#B91C1C]/70 pl-5">
             <h3 className="font-serif text-lg font-semibold text-slate-800">
               Evidence before speculation
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="text-[0.95rem] leading-relaxed text-slate-600">
               Charlotte&apos;s LYNX Blue Line generated measurable property-value
               capitalization within station walksheds (Billings, 2011; Yan,
               Delmelle &amp; Duncan, 2012). Markets capitalize access during
@@ -93,11 +104,11 @@ export default async function HeroOverview({
               Line price predictions.
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="space-y-3 border-l-2 border-[#1D4ED8]/60 pl-5">
             <h3 className="font-serif text-lg font-semibold text-slate-800">
               Planning window
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="text-[0.95rem] leading-relaxed text-slate-600">
               With ~2032 target opening and 30% engineering advancing, municipal
               land acquisition, NOAH preservation, and station-area zoning
               updates cannot wait for revenue service. This site is for civic
@@ -108,9 +119,9 @@ export default async function HeroOverview({
         </div>
       </section>
 
-      <section className="space-y-4">
+      <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-serif text-2xl font-semibold text-slate-800">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.75rem]">
             Planned stations
           </h2>
           <p className="text-sm text-slate-500">
@@ -118,9 +129,9 @@ export default async function HeroOverview({
             separately
           </p>
         </div>
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white shadow-sm">
+        <div className="overflow-x-auto border border-slate-200/90 bg-white">
           <table className="min-w-full text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Station</th>
                 <th className="px-4 py-3 font-medium">Miles to CBD</th>
@@ -185,7 +196,7 @@ export default async function HeroOverview({
   );
 }
 
-function StatCard({
+function StatBlock({
   label,
   value,
   hint,
@@ -195,14 +206,14 @@ function StatCard({
   hint: string;
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+    <div className="space-y-2">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
         {label}
       </p>
-      <p className="mt-2 font-serif text-3xl font-semibold text-[#B91C1C]">
+      <p className="font-serif text-3xl font-semibold tracking-tight text-[#B91C1C] sm:text-4xl">
         {value}
       </p>
-      <p className="mt-1 text-sm text-slate-500">{hint}</p>
+      <p className="text-sm leading-snug text-slate-500">{hint}</p>
     </div>
   );
 }

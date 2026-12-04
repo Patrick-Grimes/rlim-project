@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import ScrollProgress from "@/components/ScrollProgress";
 
 const sections = [
   { id: "overview", label: "Overview", route: "/" },
@@ -12,18 +13,23 @@ const sections = [
   { id: "references", label: "References", route: "/references" },
 ] as const;
 
+/** Distance from viewport top where a chapter "takes" the active nav item. */
+const SPY_OFFSET_PX = 140;
+
 export default function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const [activeId, setActiveId] = useState<string>("overview");
+  const [elevated, setElevated] = useState(false);
+  const lockUntilRef = useRef(0);
 
   useEffect(() => {
     if (!onHome) return;
 
     const hash = window.location.hash.replace(/^#/, "");
     if (hash && sections.some((s) => s.id === hash)) {
-      // Defer until section content (map/charts) has a chance to mount
       const t = window.setTimeout(() => {
+        lockUntilRef.current = Date.now() + 900;
         document.getElementById(hash)?.scrollIntoView({
           behavior: "smooth",
           block: "start",
@@ -37,50 +43,56 @@ export default function Navbar() {
   useEffect(() => {
     if (!onHome) return;
 
-    const nodes = sections
-      .map((s) => document.getElementById(s.id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    function syncActiveFromScroll() {
+      if (Date.now() < lockUntilRef.current) return;
 
-    if (nodes.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) =>
-              (a.boundingClientRect.top ?? 0) - (b.boundingClientRect.top ?? 0),
-          );
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
+      let current = sections[0].id;
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top - SPY_OFFSET_PX <= 0) {
+          current = s.id;
         }
-      },
-      {
-        // Sticky nav offset + prefer the section near the upper viewport
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0, 0.1, 0.25],
-      },
-    );
+      }
+      setActiveId((prev) => (prev === current ? prev : current));
+    }
 
-    nodes.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    function onScroll() {
+      setElevated(window.scrollY > 8);
+      syncActiveFromScroll();
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", syncActiveFromScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", syncActiveFromScroll);
+    };
   }, [onHome]);
 
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
     if (!el) return;
+    lockUntilRef.current = Date.now() + 900;
+    setActiveId(id);
     el.scrollIntoView({ behavior: "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
-    setActiveId(id);
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-[#FAFAFA]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <header
+      className={`sticky top-0 z-50 border-b bg-[#FAFAFA]/92 backdrop-blur-md transition-shadow ${
+        elevated
+          ? "border-slate-200/90 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.45)]"
+          : "border-slate-200/70 shadow-none"
+      }`}
+    >
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <Link
             href="/#overview"
-            className="group"
+            className="group min-w-0"
             onClick={(e) => {
               if (onHome) {
                 e.preventDefault();
@@ -91,17 +103,19 @@ export default function Navbar() {
             <span className="block font-serif text-lg font-semibold tracking-tight text-slate-800 sm:text-xl">
               Red Line Impact Model
             </span>
-            <span className="block text-xs text-slate-500 sm:text-sm">
-              Corridor Exposure &amp; Land Policy · Charlotte CATS Red Line
+            <span className="mt-0.5 block text-[0.7rem] uppercase tracking-[0.14em] text-slate-500 sm:text-xs">
+              Corridor exposure &amp; land policy
             </span>
           </Link>
-          <span className="hidden text-xs font-medium uppercase tracking-wider text-[#B91C1C] sm:inline">
-            RLIM
+          <span className="hidden items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-[#B91C1C] sm:inline-flex">
+            <span className="h-px w-6 bg-[#B91C1C]/50" aria-hidden />
+            RLIM report
           </span>
         </div>
-        <nav aria-label="Primary" className="overflow-x-auto">
-          <ul className="flex min-w-max gap-1 sm:gap-2">
-            {sections.map((tab) => {
+
+        <nav aria-label="Primary" className="overflow-x-auto pb-0.5">
+          <ul className="flex min-w-max gap-0 sm:gap-1">
+            {sections.map((tab, index) => {
               const active = onHome
                 ? activeId === tab.id
                 : tab.id === "overview"
@@ -120,20 +134,37 @@ export default function Navbar() {
                         scrollToSection(tab.id);
                       }
                     }}
-                    className={`inline-block rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    className={`group relative inline-flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
                       active
-                        ? "bg-white text-[#B91C1C] shadow-sm ring-1 ring-slate-200"
-                        : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
+                        ? "text-[#B91C1C]"
+                        : "text-slate-500 hover:text-slate-800"
                     }`}
                     aria-current={active ? "true" : undefined}
                   >
+                    <span
+                      className={`hidden tabular-nums text-[0.65rem] tracking-wider sm:inline ${
+                        active ? "text-[#B91C1C]/80" : "text-slate-300"
+                      }`}
+                      aria-hidden
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                     {tab.label}
+                    <span
+                      className={`absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full transition-opacity ${
+                        active
+                          ? "bg-[#B91C1C] opacity-100"
+                          : "bg-slate-300 opacity-0 group-hover:opacity-40"
+                      }`}
+                      aria-hidden
+                    />
                   </a>
                 </li>
               );
             })}
           </ul>
         </nav>
+        {onHome ? <ScrollProgress /> : null}
       </div>
     </header>
   );

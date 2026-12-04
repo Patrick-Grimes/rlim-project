@@ -1,5 +1,10 @@
+import PageShell from "@/components/PageShell";
 import ReferencesSection from "@/components/sections/ReferencesSection";
 
 export default function ReferencesPage() {
-  return <ReferencesSection standalone />;
+  return (
+    <PageShell>
+      <ReferencesSection standalone />
+    </PageShell>
+  );
 }

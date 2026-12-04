@@ -1,5 +1,10 @@
+import PageShell from "@/components/PageShell";
 import EvidenceSection from "@/components/sections/EvidenceSection";
 
 export default function EvidencePage() {
-  return <EvidenceSection standalone />;
+  return (
+    <PageShell>
+      <EvidenceSection standalone />
+    </PageShell>
+  );
 }
