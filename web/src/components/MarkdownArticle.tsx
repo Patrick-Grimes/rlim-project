@@ -12,6 +12,11 @@ function stripHtmlComments(markdown: string): string {
   return markdown.replace(/<!--[\s\S]*?-->/g, "").trimStart();
 }
 
+/** Drop leading ATX H1 — section chrome already supplies the chapter title. */
+function stripLeadingH1(markdown: string): string {
+  return markdown.replace(/^#\s+[^\n]+\n+/, "").trimStart();
+}
+
 const components: Components = {
   table({ children }) {
     return (
@@ -26,7 +31,7 @@ export default function MarkdownArticle({
   markdown,
   className = "",
 }: MarkdownArticleProps) {
-  const cleaned = stripHtmlComments(markdown);
+  const cleaned = stripLeadingH1(stripHtmlComments(markdown));
 
   return (
     <article
