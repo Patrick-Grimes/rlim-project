@@ -109,11 +109,11 @@ export default async function HeroOverview({
               Planning window
             </h3>
             <p className="max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
-              With ~2032 target opening and 30% engineering advancing, municipal
-              land acquisition, NOAH preservation, and station-area zoning
-              updates cannot wait for revenue service. This site is for civic
-              researchers, planners, advisors, and residents who need
-              authoritative, non-partisan corridor facts.
+              With 30% engineering advancing, municipal land acquisition, NOAH
+              preservation, and station-area zoning updates cannot wait for
+              revenue service. This site is for civic researchers, planners,
+              advisors, and residents who need authoritative, non-partisan
+              corridor facts.
             </p>
           </div>
         </div>

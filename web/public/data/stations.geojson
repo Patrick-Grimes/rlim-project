@@ -508,7 +508,7 @@
         "stop_name": "Mount Mourne",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -525,7 +525,7 @@
         "stop_name": "Davidson",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -542,7 +542,7 @@
         "stop_name": "Cornelius",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -559,7 +559,7 @@
         "stop_name": "Sam Furr",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -576,7 +576,7 @@
         "stop_name": "Huntersville",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -593,7 +593,7 @@
         "stop_name": "Hambright",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -610,7 +610,7 @@
         "stop_name": "Eastfield",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -627,7 +627,7 @@
         "stop_name": "Harris",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -644,7 +644,7 @@
         "stop_name": "Derita",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -661,7 +661,7 @@
         "stop_name": "Camp North End",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
@@ -678,7 +678,7 @@
         "stop_name": "Charlotte Gateway Station",
         "line_name": "Red Line",
         "is_planned": true,
-        "opening_year": 2032
+        "opening_year": null
       }
     },
     {
