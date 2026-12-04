@@ -19,9 +19,19 @@
   --font-serif: var(--font-source-serif);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Leaflet default icon path fix is handled via divIcon; ensure map panes fill container */
