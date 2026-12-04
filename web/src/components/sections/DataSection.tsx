@@ -25,23 +25,19 @@ export default async function DataSection({
 
   return (
     <div className="space-y-10 sm:space-y-12">
-      <header className="max-w-3xl space-y-4">
+      <header className="max-w-[42rem] space-y-4">
         <ChapterKicker
           chapter={chapter}
           label="Red Line data"
           accent="crimson"
         />
-        <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-4xl lg:text-[2.65rem]">
+        <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-[2rem] lg:text-[2.25rem]">
           Map &amp; silver-layer charts
         </Title>
-        <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="max-w-[68ch] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-[1.55]">
           Station geometry with 0.25 / 0.50 mi walkshed buffers, plus parcel
           exposure, land-use mix, zoning inventory, and corridor transfer
-          trends drawn from{" "}
-          <code className="rounded bg-white px-1 text-sm ring-1 ring-slate-200">
-            public/data
-          </code>
-          .
+          trends from the project data layer.
         </p>
       </header>
 
@@ -49,10 +45,10 @@ export default async function DataSection({
 
       <section className="space-y-5">
         <div className="space-y-1">
-          <h3 className="font-serif text-2xl font-semibold tracking-tight text-slate-800">
+          <h3 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.85rem]">
             Corridor metrics
           </h3>
-          <p className="text-sm text-slate-500">
+          <p className="text-[0.9375rem] text-slate-600">
             Empirical walkshed exposure — not a Red Line price forecast.
           </p>
         </div>

@@ -16,6 +16,9 @@ const sections = [
 /** Distance from viewport top where a chapter "takes" the active nav item. */
 const SPY_OFFSET_PX = 140;
 
+const navLinkFocus =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C] rounded-sm";
+
 export default function Navbar() {
   const pathname = usePathname();
   const onHome = pathname === "/";
@@ -46,7 +49,7 @@ export default function Navbar() {
     function syncActiveFromScroll() {
       if (Date.now() < lockUntilRef.current) return;
 
-      let current = sections[0].id;
+      let current: string = sections[0].id;
       for (const s of sections) {
         const el = document.getElementById(s.id);
         if (!el) continue;
@@ -82,17 +85,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-[#FAFAFA]/92 backdrop-blur-md transition-shadow ${
+      className={`sticky top-0 z-50 border-b bg-[#FAFAFA]/98 backdrop-blur-sm transition-shadow ${
         elevated
-          ? "border-slate-200/90 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.45)]"
-          : "border-slate-200/70 shadow-none"
+          ? "border-slate-300/90 shadow-[0_8px_24px_-18px_rgba(15,23,42,0.45)]"
+          : "border-slate-200/80 shadow-none"
       }`}
     >
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1.5">
           <Link
             href="/#overview"
-            className="group min-w-0"
+            className={`group min-w-0 ${navLinkFocus}`}
             onClick={(e) => {
               if (onHome) {
                 e.preventDefault();
@@ -103,7 +106,7 @@ export default function Navbar() {
             <span className="block font-serif text-lg font-semibold tracking-tight text-slate-800 sm:text-xl">
               Red Line Impact Model
             </span>
-            <span className="mt-0.5 block text-[0.7rem] uppercase tracking-[0.14em] text-slate-500 sm:text-xs">
+            <span className="mt-0.5 block text-[0.7rem] uppercase tracking-[0.14em] text-slate-600 sm:text-xs">
               Corridor exposure &amp; land policy
             </span>
           </Link>
@@ -113,7 +116,7 @@ export default function Navbar() {
           </span>
         </div>
 
-        <nav aria-label="Primary" className="overflow-x-auto pb-0.5">
+        <nav aria-label="Primary" className="-mx-1 overflow-x-auto px-1 py-1">
           <ul className="flex min-w-max gap-0 sm:gap-1">
             {sections.map((tab, index) => {
               const active = onHome
@@ -134,16 +137,16 @@ export default function Navbar() {
                         scrollToSection(tab.id);
                       }
                     }}
-                    className={`group relative inline-flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${
+                    className={`group relative inline-flex items-center gap-1.5 px-2.5 py-2 text-sm font-medium transition-colors sm:px-3 ${navLinkFocus} ${
                       active
                         ? "text-[#B91C1C]"
-                        : "text-slate-500 hover:text-slate-800"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
-                    aria-current={active ? "true" : undefined}
+                    aria-current={active ? "location" : undefined}
                   >
                     <span
                       className={`hidden tabular-nums text-[0.65rem] tracking-wider sm:inline ${
-                        active ? "text-[#B91C1C]/80" : "text-slate-300"
+                        active ? "text-[#B91C1C]/85" : "text-slate-500"
                       }`}
                       aria-hidden
                     >
@@ -154,7 +157,7 @@ export default function Navbar() {
                       className={`absolute inset-x-2 -bottom-0.5 h-0.5 rounded-full transition-opacity ${
                         active
                           ? "bg-[#B91C1C] opacity-100"
-                          : "bg-slate-300 opacity-0 group-hover:opacity-40"
+                          : "bg-slate-400 opacity-0 group-hover:opacity-50"
                       }`}
                       aria-hidden
                     />

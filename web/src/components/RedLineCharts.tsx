@@ -43,13 +43,17 @@ function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <h3 className="font-serif text-base font-semibold text-slate-800 sm:text-lg">
-        {title}
-      </h3>
-      <p className="mb-4 mt-1 text-sm text-slate-500">{subtitle}</p>
-      <div className="h-64 w-full sm:h-72">{children}</div>
-    </div>
+    <figure className="rounded-sm border border-slate-200 bg-white p-4 sm:p-5">
+      <figcaption>
+        <h3 className="font-serif text-base font-semibold text-slate-800 sm:text-lg">
+          {title}
+        </h3>
+        <p className="mb-4 mt-1 text-[0.9375rem] text-slate-600">{subtitle}</p>
+      </figcaption>
+      <div className="h-64 w-full sm:h-72" role="img" aria-label={title}>
+        {children}
+      </div>
+    </figure>
   );
 }
 
@@ -82,11 +86,12 @@ export default function RedLineCharts({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+      <div className="rounded-sm border border-slate-200 bg-slate-50 px-4 py-3 text-[0.9375rem] leading-relaxed text-slate-600">
         <strong className="font-medium text-slate-800">Mount Mourne:</strong>{" "}
         charts omit this station. It sits across the Iredell County line
         (Mooresville withdrew; Davidson is the tentative northern terminus), so
-        Mecklenburg parcel metrics are not applicable.
+        Mecklenburg parcel metrics are not applicable. Charts are visual
+        summaries — legends and tooltips supplement color encodings.
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -122,7 +127,13 @@ export default function RedLineCharts({
             <BarChart data={landUseMix} margin={{ left: 0, right: 8, top: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
               <XAxis dataKey="name" tick={{ fontSize: 11 }} interval={0} angle={-30} textAnchor="end" height={60} />
-              <YAxis tick={{ fontSize: 11 }} unit="%" />
+              <YAxis
+                tick={{ fontSize: 11 }}
+                unit="%"
+                domain={[0, 100]}
+                ticks={[0, 25, 50, 75, 100]}
+                allowDecimals={false}
+              />
               <Tooltip
                 formatter={(value) =>
                   typeof value === "number" ? `${value.toFixed(1)}%` : String(value ?? "")

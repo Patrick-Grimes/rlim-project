@@ -1,3 +1,4 @@
+import type { Components } from "react-markdown";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -11,6 +12,16 @@ function stripHtmlComments(markdown: string): string {
   return markdown.replace(/<!--[\s\S]*?-->/g, "").trimStart();
 }
 
+const components: Components = {
+  table({ children }) {
+    return (
+      <div className="rlim-table-scroll">
+        <table>{children}</table>
+      </div>
+    );
+  },
+};
+
 export default function MarkdownArticle({
   markdown,
   className = "",
@@ -19,9 +30,11 @@ export default function MarkdownArticle({
 
   return (
     <article
-      className={`prose prose-slate max-w-none prose-headings:font-serif prose-headings:tracking-tight prose-a:text-[#1D4ED8] prose-strong:text-slate-800 prose-table:text-sm ${className}`}
+      className={`prose prose-slate rlim-prose prose-headings:font-serif prose-headings:tracking-tight prose-a:text-[#1D4ED8] prose-strong:text-slate-800 prose-table:text-sm ${className}`}
     >
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{cleaned}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+        {cleaned}
+      </ReactMarkdown>
     </article>
   );
 }

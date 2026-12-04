@@ -31,15 +31,18 @@ export default function RootLayout({
       <body
         className={`${sourceSans.variable} ${sourceSerif.variable} min-h-screen bg-[#FAFAFA] font-sans text-[#1E293B] antialiased`}
       >
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <footer className="border-t border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm leading-relaxed text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p>
               Red Line Impact Model (RLIM) — non-partisan corridor exposure
               research. No causal price predictions for the unbuilt Red Line.
             </p>
-            <p className="text-slate-400">Davidson College · Data Science</p>
+            <p className="text-slate-500">Davidson College · Data Science</p>
           </div>
         </footer>
       </body>

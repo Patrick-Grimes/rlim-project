@@ -16,16 +16,16 @@ export default async function EvidenceSection({
 
   return (
     <div className="space-y-10 sm:space-y-12">
-      <header className="max-w-3xl space-y-4">
+      <header className="max-w-[42rem] space-y-4">
         <ChapterKicker
           chapter={chapter}
           label="Peer-reviewed evidence"
           accent="cobalt"
         />
-        <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-4xl lg:text-[2.65rem]">
+        <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-[2rem] lg:text-[2.25rem]">
           Charlotte LYNX Blue Line
         </Title>
-        <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+        <p className="max-w-[68ch] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-[1.55]">
           Econometric findings from Charlotte&apos;s existing light-rail
           corridor inform Red Line station-area policy. These studies measure
           capitalization around the Blue Line — they are not causal forecasts
@@ -33,25 +33,25 @@ export default async function EvidenceSection({
         </p>
       </header>
 
-      <div className="grid gap-8 sm:gap-10">
+      <div className="grid gap-10 sm:gap-12">
         {studies.map((study, i) => (
           <article
             key={study.id}
-            className="border-t border-slate-200 pt-8 first:border-t-0 first:pt-0"
+            className="border-t border-slate-200 pt-9 first:border-t-0 first:pt-0"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="max-w-3xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  <span className="tabular-nums text-[#1D4ED8]/80">
+              <div className="max-w-[42rem]">
+                <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  <span className="tabular-nums text-[#1D4ED8]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="mx-2 text-slate-300">·</span>
                   {study.authors} · {study.year}
                 </p>
-                <h3 className="mt-2 font-serif text-xl font-semibold tracking-tight text-slate-800 sm:text-2xl">
+                <h3 className="mt-2 font-serif text-xl font-semibold tracking-tight text-slate-800 sm:text-[1.35rem]">
                   {study.title}
                 </h3>
-                <p className="mt-1 text-sm italic text-slate-500">
+                <p className="mt-1 text-[0.9375rem] italic text-slate-600">
                   {study.journal}
                 </p>
               </div>
@@ -60,19 +60,19 @@ export default async function EvidenceSection({
               </span>
             </div>
 
-            <p className="mt-5 inline-block border-l-2 border-[#1D4ED8]/40 pl-3 text-sm font-medium text-slate-800 sm:text-[0.95rem]">
+            <p className="mt-5 inline-block max-w-[68ch] border-l-2 border-[#1D4ED8]/40 pl-3 text-[0.9875rem] font-medium leading-relaxed text-slate-800">
               {study.headline_metric}
             </p>
 
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-[0.95rem]">
+            <p className="mt-4 max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
               {study.summary}
             </p>
 
-            <div className="mt-5 max-w-3xl border-l-2 border-[#B91C1C] pl-4">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B91C1C]">
+            <div className="mt-5 max-w-[68ch] border-l-2 border-[#B91C1C] pl-4">
+              <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-[#B91C1C]">
                 Red Line implication
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700 sm:text-[0.95rem]">
+              <p className="mt-1.5 text-[1.0125rem] leading-relaxed text-slate-700">
                 {study.red_line_implication}
               </p>
             </div>

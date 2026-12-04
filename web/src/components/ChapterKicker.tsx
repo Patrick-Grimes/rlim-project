@@ -18,7 +18,7 @@ export default function ChapterKicker({
 }: ChapterKickerProps) {
   return (
     <p
-      className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.18em] sm:text-[0.8125rem] ${accentClass[accent]}`}
+      className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.8125rem] font-semibold uppercase tracking-[0.14em] ${accentClass[accent]}`}
     >
       {chapter ? (
         <>

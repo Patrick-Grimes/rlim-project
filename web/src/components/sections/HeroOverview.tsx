@@ -32,16 +32,16 @@ export default async function HeroOverview({
 
   return (
     <div className="space-y-14 sm:space-y-16">
-      <header className="max-w-3xl space-y-6">
+      <header className="max-w-[42rem] space-y-6">
         <ChapterKicker
           chapter={chapter}
           label="Public awareness · Policy research"
           accent="crimson"
         />
-        <h1 className="font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-slate-800 sm:text-5xl lg:text-[3.35rem]">
+        <h1 className="font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-slate-800 sm:text-[2.75rem] lg:text-[3.15rem]">
           Red Line Impact Model
         </h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-relaxed">
+        <p className="max-w-[68ch] text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-[1.55]">
           Corridor exposure and land policy along Charlotte&apos;s proposed CATS
           Red Line — pairing peer-reviewed LYNX Blue Line evidence with empirical
           walkshed metrics, not speculative price forecasts.
@@ -49,20 +49,20 @@ export default async function HeroOverview({
         <div className="flex flex-wrap gap-3 pt-1">
           <a
             href={dataHref}
-            className="inline-flex items-center rounded-md bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#991B1B]"
+            className="inline-flex items-center rounded-md bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#991B1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
           >
             {scrollMode ? "View Red Line data" : "Open corridor explorer"}
           </a>
           <a
             href={evidenceHref}
-            className="inline-flex items-center rounded-md border border-slate-300/90 bg-white/80 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white"
+            className="inline-flex items-center rounded-md border border-slate-300/90 bg-white/80 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
           >
             Blue Line evidence
           </a>
         </div>
       </header>
 
-      <div className="grid gap-8 border-y border-slate-200/90 py-8 sm:grid-cols-3 sm:gap-6 sm:py-10">
+      <div className="grid gap-8 border-y border-slate-200/90 py-9 sm:grid-cols-3 sm:gap-8 sm:py-11">
         <StatBlock
           label="Half-mile walkshed parcels"
           value={formatNumber(summary.half_mi_parcels)}
@@ -81,11 +81,11 @@ export default async function HeroOverview({
       </div>
 
       <section className="space-y-6">
-        <div className="max-w-2xl space-y-2">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.75rem]">
+        <div className="max-w-[68ch] space-y-2">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.85rem]">
             Why now
           </h2>
-          <p className="text-sm leading-relaxed text-slate-500">
+          <p className="text-[0.9375rem] leading-relaxed text-slate-600">
             Evidence first, then exposure metrics — before any speculative Red
             Line price narrative.
           </p>
@@ -95,7 +95,7 @@ export default async function HeroOverview({
             <h3 className="font-serif text-lg font-semibold text-slate-800">
               Evidence before speculation
             </h3>
-            <p className="text-[0.95rem] leading-relaxed text-slate-600">
+            <p className="max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
               Charlotte&apos;s LYNX Blue Line generated measurable property-value
               capitalization within station walksheds (Billings, 2011; Yan,
               Delmelle &amp; Duncan, 2012). Markets capitalize access during
@@ -108,7 +108,7 @@ export default async function HeroOverview({
             <h3 className="font-serif text-lg font-semibold text-slate-800">
               Planning window
             </h3>
-            <p className="text-[0.95rem] leading-relaxed text-slate-600">
+            <p className="max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
               With ~2032 target opening and 30% engineering advancing, municipal
               land acquisition, NOAH preservation, and station-area zoning
               updates cannot wait for revenue service. This site is for civic
@@ -121,10 +121,10 @@ export default async function HeroOverview({
 
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.75rem]">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-800 sm:text-[1.85rem]">
             Planned stations
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-[0.9375rem] text-slate-600">
             {meckStations.length} Mecklenburg stations · Mount Mourne noted
             separately
           </p>
@@ -207,13 +207,13 @@ function StatBlock({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+      <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-slate-600">
         {label}
       </p>
-      <p className="font-serif text-3xl font-semibold tracking-tight text-[#B91C1C] sm:text-4xl">
+      <p className="font-serif text-3xl font-semibold tracking-tight text-[#B91C1C] sm:text-[2.35rem]">
         {value}
       </p>
-      <p className="text-sm leading-snug text-slate-500">{hint}</p>
+      <p className="text-[0.9375rem] leading-snug text-slate-600">{hint}</p>
     </div>
   );
 }

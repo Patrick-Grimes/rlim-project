@@ -226,13 +226,13 @@ export default function CorridorMap() {
   }, [redPoints, visiblePoints]);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3">
+    <div className="overflow-hidden rounded-sm border border-slate-200 bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5">
         <div>
           <h3 className="font-serif text-lg font-semibold text-slate-800">
             Corridor station map
           </h3>
-          <p className="text-sm text-slate-500">
+          <p className="mt-0.5 text-[0.9375rem] text-slate-600">
             Red Line walkshed buffers · Blue Line / BLE benchmarks
             {loadState === "ready"
               ? ` · ${counts.red} Red · ${counts.blue} Blue/BLE`
@@ -249,10 +249,10 @@ export default function CorridorMap() {
               key={miles}
               type="button"
               onClick={() => setBufferMiles(miles)}
-              className={`rounded px-3 py-1.5 font-medium transition-colors ${
+              className={`rounded px-3 py-1.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C] ${
                 bufferMiles === miles
-                  ? "bg-white text-[#B91C1C] shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white text-[#B91C1C] shadow-sm ring-1 ring-slate-200"
+                  : "text-slate-700 hover:text-slate-900"
               }`}
               aria-pressed={bufferMiles === miles}
             >
@@ -263,37 +263,40 @@ export default function CorridorMap() {
       </div>
 
       {loadState === "ready" && (
-        <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 px-4 py-2 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center gap-4 border-b border-slate-200 px-4 py-2.5 text-[0.8125rem] text-slate-700">
           <span className="inline-flex items-center gap-1.5">
             <span
               className="inline-block h-2.5 w-2.5 rounded-full"
               style={{ background: LINE_COLORS["Red Line"] }}
+              aria-hidden
             />
             Red Line (planned) · buffers
           </span>
           <label className="inline-flex cursor-pointer items-center gap-1.5">
             <input
               type="checkbox"
-              className="rounded border-slate-300"
+              className="rounded border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
               checked={showBlue}
               onChange={(e) => setShowBlue(e.target.checked)}
             />
             <span
               className="inline-block h-2.5 w-2.5 rounded-full"
               style={{ background: LINE_COLORS.BL }}
+              aria-hidden
             />
             Blue Line / BLE
           </label>
           <label className="inline-flex cursor-pointer items-center gap-1.5">
             <input
               type="checkbox"
-              className="rounded border-slate-300"
+              className="rounded border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C1C]"
               checked={showControl}
               onChange={(e) => setShowControl(e.target.checked)}
             />
             <span
               className="inline-block h-2.5 w-2.5 rounded-full"
               style={{ background: LINE_COLORS.Control_Matthews }}
+              aria-hidden
             />
             Matthews control
           </label>
@@ -309,9 +312,15 @@ export default function CorridorMap() {
         </div>
       )}
 
+      <p className="border-b border-slate-100 bg-slate-50/80 px-4 py-2 text-[0.8125rem] leading-relaxed text-slate-600">
+        Map pan/zoom is pointer-oriented (Leaflet). Use the buffer buttons and
+        layer checkboxes above for keyboard-accessible controls; station details
+        open from markers.
+      </p>
+
       <div className="relative h-[560px] w-full bg-slate-100 sm:h-[640px]">
         {loadState === "loading" ? (
-          <div className="flex h-full items-center justify-center text-sm text-slate-500">
+          <div className="flex h-full items-center justify-center text-sm text-slate-600">
             Loading station geometry…
           </div>
         ) : (
@@ -322,6 +331,7 @@ export default function CorridorMap() {
             scrollWheelZoom
             className="h-full w-full"
             style={{ background: "#e8eef5" }}
+            aria-label="Corridor stations map with walkshed buffers"
           >
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
