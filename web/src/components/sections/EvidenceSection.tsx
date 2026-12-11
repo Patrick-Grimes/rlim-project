@@ -64,17 +64,18 @@ export default async function EvidenceSection({
           Charlotte LYNX Blue Line
         </Title>
         <p className="max-w-[68ch] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-[1.55]">
-          Econometric findings from Charlotte&apos;s existing light-rail
-          corridor inform Red Line station-area policy. These studies measure
-          capitalization around the Blue Line — they are not causal forecasts
-          for the unbuilt Red Line.
+          Billings, Yan, Bardaka, and related Charlotte work supply the
+          mechanisms behind the Policy Brief—neighborhood capitalization,
+          freight-corridor phases, anticipation timing, and urban–suburban
+          sorting. They measure Blue Line outcomes; they are not causal
+          forecasts for the unbuilt Red Line.
         </p>
       </header>
 
       {methodological_note ? (
         <aside className="max-w-[68ch] border-l-2 border-slate-300 bg-slate-50/80 px-5 py-4">
           <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-slate-500">
-            Methodological scope
+            How to use these studies
           </p>
           <p className="mt-2 text-[0.9875rem] leading-relaxed text-slate-600">
             {methodological_note}

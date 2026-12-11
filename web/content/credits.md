@@ -7,12 +7,11 @@
 - **Bardaka, E., Liu, C., Schmidt, A., & Pelletier, J. (2023).** NCDOT Project 2020-37 Part I (Report No. FHWA/NC/2020-37). North Carolina Department of Transportation / Federal Highway Administration.
 - **Debrezion, G., Pels, E., & Rietveld, P. (2007).** The impact of railway stations on residential and commercial property value: A meta-analysis. *Journal of Real Estate Finance and Economics* / *Transportation Research Part A* (as cited in secondary literature).
 - **Nilsson, I., & Delmelle, E. C. (2018).** Transit investments and neighborhood change: On the likelihood of change. *Journal of Transport Geography*.
-- **Canales, K. L., Nilsson, I., & Delmelle, E. (2019).** Do light rail transit investments increase employment opportunities? Evidence from Charlotte. (Billings proposed-corridors counterfactual applied to Blue Line station buffers.)
+- **Canales, K. L., Nilsson, I., & Delmelle, E. (2019).** Do light rail transit investments increase employment opportunities? Evidence from Charlotte.
 - **Delmelle, E., Nilsson, I., & Schuch, J. C. (2021).** Mixed-methods study of Charlotte’s Blue Line Extension (NSF Grant No. 1759714, September 2021). UNC Charlotte.
 - **Dubé, J., Thériault, M., & Des Rosiers, F. (2013).** Commuter rail accessibility and house values: The case of the Montreal South Shore. *Transportation Research Part A*.
-- **Ko, K. (2021).** Twin Cities evaluation of LRT value transfer and transferability of rail capitalization estimates. (Summarizing U.S. single-family and multifamily ranges used as methodological guardrails.)
-- **Journal of Transport and Land Use (vol. 16.1).** Repeat-sales and hedonic analysis of six suburban Metrorail stations in Prince George’s County, Maryland (housing prices +4.6% per mile farther from the station at 1 mile—suburban parking/traffic disamenity).
-- **Le, H., Lim, W. L., & Leong, W. Y.** Urban rail land enhancement and intensification (ScienceDirect S096669231830228X). Full text unavailable due to publisher access restrictions; estimates omitted from RLIM.
+- **Ko, K. (2021).** Twin Cities evaluation of LRT value transfer and transferability of rail capitalization estimates (methodological guardrail on cross-corridor transfer).
+- **Journal of Transport and Land Use (vol. 16.1).** Repeat-sales and hedonic analysis of six suburban Metrorail stations in Prince George’s County, Maryland (suburban parking/traffic disamenity evidence).
 
 ---
 
