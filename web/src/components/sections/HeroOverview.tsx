@@ -39,12 +39,14 @@ export default async function HeroOverview({
           accent="crimson"
         />
         <h1 className="font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-slate-800 sm:text-[2.75rem] lg:text-[3.15rem]">
-          Red Line Impact Model
+          Red Line Impact Report
         </h1>
         <p className="max-w-[68ch] text-lg leading-relaxed text-slate-600 sm:text-xl sm:leading-[1.55]">
-          Corridor exposure and land policy along Charlotte&apos;s proposed CATS
-          Red Line — pairing peer-reviewed LYNX Blue Line evidence with empirical
-          walkshed metrics, not speculative price forecasts.
+          The Red Line is underway, and long-term effects are worth thinking
+          about while planning is still early. This site looks at peer-reviewed
+          LYNX Blue Line evidence alongside walkshed data around the proposed
+          Red Line stations, so the corridor is easier to read before trains
+          arrive.
         </p>
         <div className="flex flex-wrap gap-3 pt-1">
           <a
@@ -86,8 +88,8 @@ export default async function HeroOverview({
             Why now
           </h2>
           <p className="text-[0.9375rem] leading-relaxed text-slate-600">
-            Evidence first, then exposure metrics — before any speculative Red
-            Line price narrative.
+            Start with what Blue Line research already shows, then look at Red
+            Line walkshed exposure on the ground.
           </p>
         </div>
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -98,10 +100,10 @@ export default async function HeroOverview({
             <p className="max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
               Charlotte&apos;s LYNX Blue Line generated measurable property-value
               capitalization within station walksheds (Billings, 2011; Yan,
-              Delmelle &amp; Duncan, 2012). Markets capitalize access during
-              engineering—not only on opening day. RLIM surfaces that evidence
-              alongside Red Line exposure metrics without inventing causal Red
-              Line price predictions.
+              Delmelle &amp; Duncan, 2012). Markets often price in access during
+              engineering, not only on opening day. RLIM puts that evidence next
+              to Red Line exposure metrics so you can see the pattern without
+              treating it as a finished forecast.
             </p>
           </div>
           <div className="space-y-3 border-l-2 border-[#1D4ED8]/60 pl-5">
@@ -109,11 +111,11 @@ export default async function HeroOverview({
               Planning window
             </h3>
             <p className="max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
-              With 30% engineering advancing, municipal land acquisition, NOAH
-              preservation, and station-area zoning updates cannot wait for
-              revenue service. This site is for civic researchers, planners,
-              advisors, and residents who need authoritative, non-partisan
-              corridor facts.
+              With 30% engineering moving forward, land acquisition, housing
+              preservation, and station-area zoning can&apos;t really wait for
+              opening day. It&apos;s important to consider what possible
+              gentrification and displacement risk could mean for communities
+              around the proposed Red Line.
             </p>
           </div>
         </div>

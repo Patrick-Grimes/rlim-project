@@ -20,8 +20,14 @@
 - **Cadastral & Valuation Data:** Mecklenburg County Tax Parcel Polygons (`EPSG:2264`, NC State Plane Feet) sourced via NC OneMap / Mecklenburg County GIS (2025 Assessor Market Valuation snapshot `PARVAL`, building vintage `STRUCTYEAR`, and recorded deed transfer dates `SALEDATE`).
 - **Transit Alignment & Station Nodes:** Charlotte Area Transit System (CATS) Red Line corridor station plans alongside existing LYNX Blue Line and Blue Line Extension (`BLE`) station coordinates.
 - **Spatial Processing Engine:** Reproducible DuckDB spatial warehouse (`Bronze → Silver → Gold`) computing exact Euclidean station distances, pedestrian catchment tiers (`0.25 mi`, `0.50 mi`, `1.0 mi`), and harmonized zoning classifications.
-- **Transfer Velocity:** Annual corridor deed-transfer series (`corridor_transfers.json`) compare Blue Line, BLE, Red Line corridor, and Matthews control counts from recorded `SALEDATE` fields—exposure and liquidity context, not a Red Line price model.
+- **Transfer Velocity:** Annual corridor deed-transfer series (`corridor_transfers.json`) compare Blue Line, BLE, Red Line corridor, and Matthews control counts from recorded `SALEDATE` fields, as exposure and liquidity context.
 - **County Boundary Caveat:** Mount Mourne sits in Iredell County; Mecklenburg parcel metrics are not applicable and are shown with an explanatory note rather than raw nulls.
+
+---
+
+## Local reporting cited
+
+- **Chowdhry, A. (2025, October 29).** West Davidson Concerns over Red Line. *The Davidson Lux*. https://thedavidsonlux.com/p/west-davidson-concerns-over-red-line
 
 ---
 

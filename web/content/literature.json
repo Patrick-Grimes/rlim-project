@@ -1,5 +1,5 @@
 {
-  "methodological_note": "These Blue Line findings are historical benchmarks and directional mechanisms—not dollar forecasts or one-for-one value transfers onto the Red Line. Commuter rail differs from light rail in stop spacing, frequency, and park-and-ride catchments; local housing stock and northern municipal realignment also matter. RLIM pairs the mechanisms below with cadastral exposure in the Data section rather than extrapolating prices.",
+  "methodological_note": "These Blue Line findings are historical benchmarks and directional mechanisms. They measure Blue Line outcomes, and therefore do not act as a 1:1 for the upcoming Red Line. Commuter rail differs from light rail in stop spacing, frequency, and park-and-ride catchments; local housing stock and northern municipal realignment also matter. RLIM pairs the mechanisms below with cadastral exposure in the Data section.",
   "studies": [
     {
       "id": "billings-2011",

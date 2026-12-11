@@ -65,10 +65,10 @@ export default async function EvidenceSection({
         </Title>
         <p className="max-w-[68ch] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-[1.55]">
           Billings, Yan, Bardaka, and related Charlotte work supply the
-          mechanisms behind the Policy Brief—neighborhood capitalization,
+          mechanisms behind the Policy Brief: neighborhood capitalization,
           freight-corridor phases, anticipation timing, and urban–suburban
-          sorting. They measure Blue Line outcomes; they are not causal
-          forecasts for the unbuilt Red Line.
+          sorting. They measure Blue Line outcomes, and therefore do not act as
+          a 1:1 for the upcoming Red Line.
         </p>
       </header>
 

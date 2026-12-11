@@ -385,7 +385,7 @@ export default function CorridorMap() {
                           <>
                             <br />
                             <em>
-                              Iredell County — Mecklenburg parcel metrics N/A
+                              Iredell County; Mecklenburg parcel metrics N/A
                               (Mooresville withdrew; Davidson tentative northern
                               terminus)
                             </em>

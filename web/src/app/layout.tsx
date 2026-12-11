@@ -16,9 +16,9 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "RLIM · Red Line Impact Model",
+  title: "RLIM · Red Line Impact Report",
   description:
-    "Corridor exposure and land policy along Charlotte's proposed CATS Red Line — peer-reviewed Blue Line evidence paired with empirical walkshed metrics.",
+    "The Red Line is underway. Peer-reviewed Blue Line evidence paired with walkshed data around Charlotte's proposed CATS Red Line stations.",
 };
 
 export default function RootLayout({
@@ -39,8 +39,8 @@ export default function RootLayout({
         <footer className="border-t border-slate-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm leading-relaxed text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p>
-              Red Line Impact Model (RLIM) — non-partisan corridor exposure
-              research. No causal price predictions for the unbuilt Red Line.
+              Red Line Impact Report (RLIM). Corridor exposure research for
+              Charlotte&apos;s proposed Red Line.
             </p>
             <p className="text-slate-500">Davidson College · Data Science</p>
           </div>

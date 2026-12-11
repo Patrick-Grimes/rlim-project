@@ -104,7 +104,7 @@ export default function Navbar() {
             }}
           >
             <span className="block font-serif text-lg font-semibold tracking-tight text-slate-800 sm:text-xl">
-              Red Line Impact Model
+              Red Line Impact Report
             </span>
             <span className="mt-0.5 block text-[0.7rem] uppercase tracking-[0.14em] text-slate-600 sm:text-xs">
               Corridor exposure &amp; land policy

@@ -10,7 +10,21 @@ Across Charlotte’s South Corridor, Stephen B. Billings (2011) estimated neighb
 
 Billings also identified an interesting concept. The estimated price gradients associated with proximity to stations were actually statistically insignificant, and instead he identified a broader neighborhood-level capitalization effect within a one-mile area. To break this down more definitively, the neighborhood effect describes how a new rail line may change how a neighborhood is perceived and valued. The neighborhood becomes more connected to amenities and the central business district. Therefore, buyers and commercial developers view the neighborhood as up and coming, with an expectation of more developments such as restaurants and apartments. Additionally, the rail development signals that the area is receiving public investment and might have a stronger economic future. This perception boosts overall property values in the area, whereas straightforward gradients utilizing precise distance to the station itself fail to deliver a definitive conclusion. In other words, someone may pay more for a condo 0.8 miles away from the station because they still want to live in an area that is connected to the rail network. Billings also concludes that in lower-density, auto-oriented cities like Charlotte, light rail operates less as a region-wide commuting utility and more as an economic development catalyst for targeted station neighborhoods overall.
 
-Those Blue Line premiums are historical benchmarks—not a Red Line price forecast. RLIM does not run a speculative corridor price calculator. Corridor deed-transfer velocity is already charted in the Data section from Mecklenburg `SALEDATE` records, as liquidity context rather than a hedonic model.
+Those Blue Line premiums are historical benchmarks. They help frame what *can* happen near rail, but they are not a 1:1 map onto the unbuilt Red Line. Corridor deed-transfer velocity is already charted in the Data section from Mecklenburg `SALEDATE` records, as liquidity context rather than a hedonic model.
+
+### Community concerns along the corridor
+
+Local reporting has already put words to the displacement and planning worries that sit next to the mobility pitch. In *The Davidson Lux*, Aarya Chowdhry’s “West Davidson Concerns over Red Line” (Oct. 29, 2025) captures residents and planners weighing progress against cost:
+
+> “Many of us know the deep pain that redlining caused our African American friends…[It] was very hurtful to think that something that will potentially impact their neighborhoods again, would be called the red line,” said Diane Means, Director of Impact and Engagement at the Ada Jenkins Center.
+
+Means also tied rising taxes to older, fixed-income neighborhoods: tax rises disproportionately impact “historic neighborhoods that are full of people living on fixed incomes, including mostly seniors,” and the worry “not just West Davidson… [includes] Smithville and Pottstown.”
+
+David Boraks, a longtime Davidson reporter on housing, argued the pressure is already here: “to suggest that the red line is going to gentrify the west side is to ignore the fact that it’s already gentrified…Davidson’s west side has been gentrifying for 20 years.” He added that “the neighborhood will already be transformed before the train gets here.”
+
+Town Planning Director Jason Burdette put the planning task plainly: “I don’t think there’s a silver bullet answer to [gentrification]…we want to make sure we can keep our longtime residents in their homes.” And Means closed the piece with the tradeoff many corridor communities keep repeating: “Everybody wants progress. Nobody wants to keep driving on 77 and get stuck on it every day… So yes, we want transportation solutions, but can we just have them in a way that doesn’t harm people.”
+
+That is the planning mood this brief is written against: mobility is wanted, but early attention to housing pressure and trust matters too.
 
 ---
 
@@ -22,9 +36,9 @@ Peer-reviewed work on the LYNX Blue Line and Blue Line Extension (BLE) shows tha
 - **Yan, Delmelle, and Duncan (2012)** show that proximity to the former freight alignment carried a single-family price penalty through planning and construction; that penalty faded only after passenger service opened (see the four-phase table on the Evidence tab).
 - **Bardaka et al. (2023 / NCDOT RP 2020-37)** find that anticipation itself depends on macro timing—the BLE’s early window collided with the Great Recession—while essential local retailers near the Original Blue Line saw fewer exits than controls even as chain entries rose later.
 
-Follow-on Charlotte research (Delmelle, Nilsson, and collaborators) separates eviction myths from subtler center-city buyer sorting, and finds little quantitative gentrification at suburban stations. That urban–suburban asymmetry, together with Debrezion’s finding that commuter rail often capitalizes more strongly than light rail, is the bridge from Blue Line mechanisms to Red Line station-area policy. Full study cards live on the Evidence tab; citations are collected under References.
+Follow-up Charlotte research (Delmelle, Nilsson, and collaborators) separates eviction myths from subtler center-city buyer sorting, and finds little quantitative gentrification at suburban stations. That urban–suburban asymmetry, together with Debrezion’s finding that commuter rail often capitalizes more strongly than light rail, is the bridge from Blue Line mechanisms to Red Line station-area policy. Full study cards live on the Evidence tab; citations are collected under References.
 
-RLIM pairs those mechanisms with a cadastral inventory of **6,922** half-mile walkshed parcels, **6,175** acres, **$7.47 billion** in 2025 assessed market value, and **34.9%** pre-1985 building stock across the **10 Mecklenburg County** Red Line stations—not with extrapolated sale-price forecasts.
+RLIM pairs those mechanisms with a cadastral inventory of **6,922** half-mile walkshed parcels, **6,175** acres, **$7.47 billion** in 2025 assessed market value, and **34.9%** pre-1985 building stock across the **10 Mecklenburg County** Red Line stations.
 
 ---
 
@@ -72,6 +86,6 @@ Whereas the Blue Line Extension’s early anticipation window coincided with the
 
 ## How to Read These Benchmarks
 
-Three guardrails keep the site defensible. First, Blue Line premiums are historical benchmarks, not Red Line dollar forecasts; commuter rail’s wider stops and lower frequencies behave differently from urban light rail. Second, South End pricing is more monocentric around Uptown, while North Mecklenburg towns are polycentric—Davidson’s station sits inside a historic college downtown, so main-street amenity and future rail access are easy to conflate. Third, the public parcel snapshot records 2025 assessed values (`PARVAL`) and most-recent deed dates (`SALEDATE`), not a full arm’s-length sale panel, so RLIM visualizes cadastral exposure, housing vintage, and transfer velocity rather than running its own hedonic price regression.
+A few guardrails keep the reading honest. First, Blue Line premiums are historical benchmarks rather than Red Line dollar forecasts; commuter rail’s wider stops and lower frequencies behave differently from urban light rail. Second, South End pricing is more monocentric around Uptown, while North Mecklenburg towns are polycentric: Davidson’s station sits inside a historic college downtown, so main-street amenity and future rail access are easy to conflate. Third, the public parcel snapshot records 2025 assessed values (`PARVAL`) and most-recent deed dates (`SALEDATE`), not a full arm’s-length sale panel, so RLIM visualizes cadastral exposure, housing vintage, and transfer velocity rather than running its own hedonic price regression.
 
 Full citations appear on the **References** page.

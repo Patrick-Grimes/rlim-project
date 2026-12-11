@@ -32,13 +32,13 @@ export default async function DataSection({
           accent="crimson"
         />
         <Title className="font-serif text-3xl font-semibold tracking-tight text-slate-800 sm:text-[2rem] lg:text-[2.25rem]">
-          Map &amp; silver-layer charts
+          Exploratory Data Analysis
         </Title>
         <p className="max-w-[68ch] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-[1.55]">
           Station geometry with 0.25 / 0.50 mi walkshed buffers, plus parcel
           exposure, land-use mix, zoning inventory, and corridor deed-transfer
           velocity (Blue Line, BLE, Red Line corridor, Matthews control) from
-          recorded SALEDATE fields — liquidity context, not a price model.
+          recorded SALEDATE fields, as liquidity context around the corridor.
         </p>
       </header>
 
@@ -50,7 +50,8 @@ export default async function DataSection({
             Corridor metrics
           </h3>
           <p className="text-[0.9375rem] text-slate-600">
-            Empirical walkshed exposure — not a Red Line price forecast.
+            Exploring empirical walkshed exposure around proposed Red Line
+            stations.
           </p>
         </div>
         <RedLineCharts

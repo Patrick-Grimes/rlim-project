@@ -91,7 +91,7 @@ export default function RedLineCharts({
         charts omit this station. It sits across the Iredell County line
         (Mooresville withdrew; Davidson is the tentative northern terminus), so
         Mecklenburg parcel metrics are not applicable. Charts are visual
-        summaries — legends and tooltips supplement color encodings.
+        summaries; legends and tooltips supplement color encodings.
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -174,7 +174,7 @@ export default function RedLineCharts({
 
         <ChartCard
           title="Corridor deed transfers over time"
-          subtitle="Annual recorded transfers — Blue Line, BLE, Red Line corridor, and Matthews control"
+          subtitle="Annual recorded transfers: Blue Line, BLE, Red Line corridor, and Matthews control"
         >
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={transferSeries} margin={{ left: 0, right: 8, top: 8 }}>
