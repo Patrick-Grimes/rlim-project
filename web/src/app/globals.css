@@ -125,9 +125,40 @@ body {
   margin-block: 1.25rem;
 }
 
+/* Let wide synthesis tables breathe beyond the prose measure */
+.rlim-prose .rlim-table-scroll,
+.rlim-evidence-table {
+  width: min(100%, 58rem);
+  max-width: calc(100vw - 2rem);
+}
+
 .rlim-table-scroll table {
   margin-block: 0;
   min-width: 36rem;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.rlim-table-scroll th,
+.rlim-table-scroll td {
+  border: 1px solid #e2e8f0;
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+  color: #334155;
+}
+
+.rlim-table-scroll th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.rlim-table-scroll tbody tr:nth-child(even) {
+  background: #fafafa;
 }
 
 /* Leaflet: inherit type, keep panes below sticky nav, soft editorial corners */

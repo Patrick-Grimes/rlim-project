@@ -36,8 +36,9 @@ export default async function DataSection({
         </Title>
         <p className="max-w-[68ch] text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-[1.55]">
           Station geometry with 0.25 / 0.50 mi walkshed buffers, plus parcel
-          exposure, land-use mix, zoning inventory, and corridor transfer
-          trends from the project data layer.
+          exposure, land-use mix, zoning inventory, and corridor deed-transfer
+          velocity (Blue Line, BLE, Red Line corridor, Matthews control) from
+          recorded SALEDATE fields — liquidity context, not a price model.
         </p>
       </header>
 

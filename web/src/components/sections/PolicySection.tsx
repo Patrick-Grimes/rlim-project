@@ -26,8 +26,9 @@ export default async function PolicySection({
           Station-area land policy
         </Title>
         <p className="text-base leading-relaxed text-slate-600 sm:text-[1.0625rem]">
-          Recommendations for Mecklenburg walksheds ahead of Red Line
-          engineering — evidence-informed, not a price forecast.
+          Station-area actions for the 2026–2028 design window — informed by
+          Blue Line benchmarks and cadastral exposure, not a Red Line price
+          forecast.
         </p>
       </header>
       <div className="border-t border-slate-200 pt-8 sm:pt-10">

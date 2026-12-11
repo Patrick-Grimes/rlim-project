@@ -1,5 +1,6 @@
 import ChapterKicker from "@/components/ChapterKicker";
 import { getLiterature } from "@/lib/data";
+import type { LiteratureTable } from "@/lib/types";
 
 type EvidenceSectionProps = {
   /** Use page-level h1 on dedicated routes; keep h2 on the scroll homepage. */
@@ -7,11 +8,48 @@ type EvidenceSectionProps = {
   chapter?: string;
 };
 
+function StudyTable({ table }: { table: LiteratureTable }) {
+  return (
+    <figure className="mt-6">
+      <figcaption className="mb-2 max-w-[68ch] text-[0.8125rem] font-semibold uppercase tracking-[0.08em] text-slate-500">
+        {table.caption}
+      </figcaption>
+      <div className="rlim-table-scroll rlim-evidence-table">
+        <table>
+          <thead>
+            <tr>
+              {table.columns.map((col) => (
+                <th key={col} scope="col">
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, i) => (
+              <tr key={`${table.caption}-${i}`}>
+                {row.map((cell, j) => (
+                  <td key={`${i}-${j}`}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.footnote ? (
+        <p className="mt-2 max-w-[68ch] text-[0.8125rem] text-slate-500">
+          {table.footnote}
+        </p>
+      ) : null}
+    </figure>
+  );
+}
+
 export default async function EvidenceSection({
   standalone = false,
   chapter,
 }: EvidenceSectionProps) {
-  const studies = await getLiterature();
+  const { studies, methodological_note } = await getLiterature();
   const Title = standalone ? "h1" : "h2";
 
   return (
@@ -32,6 +70,17 @@ export default async function EvidenceSection({
           for the unbuilt Red Line.
         </p>
       </header>
+
+      {methodological_note ? (
+        <aside className="max-w-[68ch] border-l-2 border-slate-300 bg-slate-50/80 px-5 py-4">
+          <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-slate-500">
+            Methodological scope
+          </p>
+          <p className="mt-2 text-[0.9875rem] leading-relaxed text-slate-600">
+            {methodological_note}
+          </p>
+        </aside>
+      ) : null}
 
       <div className="grid gap-10 sm:gap-12">
         {studies.map((study, i) => (
@@ -67,6 +116,8 @@ export default async function EvidenceSection({
             <p className="mt-4 max-w-[68ch] text-[1.0125rem] leading-relaxed text-slate-600">
               {study.summary}
             </p>
+
+            {study.table ? <StudyTable table={study.table} /> : null}
 
             <div className="mt-5 max-w-[68ch] border-l-2 border-[#B91C1C] pl-4">
               <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.12em] text-[#B91C1C]">

@@ -1,35 +1,100 @@
-[
-  {
-    "id": "billings-2011",
-    "authors": "Stephen B. Billings",
-    "year": 2011,
-    "title": "Estimating the value of a new transit option",
-    "journal": "Regional Science and Urban Economics",
-    "corridor": "LYNX Blue Line (South Corridor), Charlotte, NC",
-    "headline_metric": "+4.0% SFR / +11.3% Condo Walkshed Premium",
-    "summary": "Using repeat-sales and quasi-experimental boundary comparisons around Charlotte's original LYNX Blue Line, Billings identifies significant property value capitalization within 1 mile of station platforms, with stronger percentage premiums for higher-density condominiums than single-family homes.",
-    "red_line_implication": "Station areas with existing multifamily and commercial zoning—such as Charlotte Gateway Station (75% MFR) and Eastfield (62% Commercial/TOD)—are positioned for the earliest and steepest land-value appreciation."
-  },
-  {
-    "id": "yan-delmelle-duncan-2012",
-    "authors": "Sipei Yan, Eric Delmelle, & Michael Duncan",
-    "year": 2012,
-    "title": "The impact of a new light rail system on single-family property values in Charlotte, North Carolina",
-    "journal": "Journal of Transport and Land Use",
-    "corridor": "LYNX Blue Line, Charlotte, NC",
-    "headline_metric": "Pre-Opening Anticipation & CBD Distance Gradient",
-    "summary": "Examining residential transactions across planning, construction, and revenue-service phases, this study demonstrates that land markets capitalize transit access prior to train operations once alignment certainty is established, while distance to Uptown Charlotte remains a primary pricing driver.",
-    "red_line_implication": "Because CATS is advancing 30% engineering design in 2026–2028 ahead of construction, municipal land acquisition, NOAH preservation, and zoning updates cannot wait until revenue service."
-  },
-  {
-    "id": "delmelle-duncan-2012",
-    "authors": "Eric C. Delmelle & Michael Duncan",
-    "year": 2012,
-    "title": "Transit-oriented development in Charlotte, NC: Institutional challenges and spatial patterns",
-    "journal": "Journal of Transport Geography / Urban Policy Literature",
-    "corridor": "Charlotte Station Areas",
-    "headline_metric": "Zoning Alignment & Neighborhood Preservation",
-    "summary": "Analyzes how Charlotte's Transit-Oriented Development (TOD) zoning overlays interact with existing neighborhood fabric, showing that infrastructure investment alone does not produce equitable infill without proactive station-area zoning and anti-displacement safeguards.",
-    "red_line_implication": "Over 70% of walkshed parcels in Derita, Huntersville, Cornelius, and Davidson are currently single-family residential, requiring tailored station-area plans that respect historic town centers while enabling context-sensitive housing."
-  }
-]
+{
+  "methodological_note": "Two evidentiary boundaries define how these studies should anchor the Red Line Impact Model (RLIM). First, the full text of the ScienceDirect article (S096669231830228X) could not be retrieved due to publisher access restrictions; available bibliographic records identify that article as H. Le, W. L. Lim, and W. Y. Leong’s study on urban rail land enhancement and intensification, so its specific estimates are omitted and supplemented here with retrieved Charlotte Journal of Transport Geography and UNC Charlotte studies. Second, transferring light-rail (LRT) point premiums directly onto a 25-mile commuter rail corridor without accounting for local housing stock, modal frequency, and northern municipal realignment introduces substantial estimation error. Consistent with Ko (2021) and Billings (2011), RLIM presents Charlotte Blue Line premiums (+4.0% to +11.3% hedonic; +4.0% to +30.2% repeat-sales) strictly as historical benchmarks and directional mechanisms—not as dollar forecasts or direct value transfers onto the Red Line.",
+  "studies": [
+    {
+      "id": "billings-2011",
+      "authors": "Stephen B. Billings",
+      "year": 2011,
+      "title": "Estimating the value of a new transit option",
+      "journal": "Regional Science and Urban Economics, 41(6), 525–536",
+      "corridor": "LYNX Blue Line (South Corridor), Charlotte, NC",
+      "headline_metric": "+4.0% SFR / +11.3% Condo within 1 mi (null commercial)",
+      "summary": "Using transaction records from 1994 to 2008 and both cross-sectional hedonic regressions and repeat-sales fixed-effects, Billings compared properties within a 1-mile buffer of built Blue Line stations against properties along unbuilt rail corridors previously planned by the Mecklenburg County Planning Department. For single-family homes within 1 mile, secondary literature reviews report a +4.0% hedonic premium and a +4.0% to +10.6% repeat-sales appreciation premium. Condominiums showed substantially larger capitalization (+11.3% hedonic within 1 mile; +13.4% within 0.5 miles; +9.0% to +30.2% in repeat-sales models). Commercial property values showed no statistically significant effect. Estimated price gradients by precise station distance were statistically insignificant; instead, Billings identified a broader neighborhood-level capitalization effect within one mile—buyers paying more to live in a rail-connected neighborhood even when not immediately adjacent to the platform. In lower-density, auto-oriented cities like Charlotte, LRT operates less as a region-wide commuting utility and more as an economic development catalyst for targeted station neighborhoods.",
+      "red_line_implication": "Multifamily and condominium land captures steeper premiums than single-family stock. Station areas with existing multifamily and commercial zoning—such as Charlotte Gateway Station (75% MFR) and Eastfield (62% Commercial/TOD)—are positioned for the earliest and steepest land-value appreciation, while unbuilt-corridor control logic remains the right identification strategy for any future Red Line evaluation."
+    },
+    {
+      "id": "yan-delmelle-duncan-2012",
+      "authors": "Sisi Yan, Eric Delmelle, & Michael Duncan",
+      "year": 2012,
+      "title": "The impact of a new light rail system on single-family property values in Charlotte, North Carolina",
+      "journal": "Journal of Transport and Land Use, 5(2), 60–67",
+      "corridor": "LYNX Blue Line, Charlotte, NC",
+      "headline_metric": "Distance coef +0.123*–+0.169* pre-opening → +0.052 (n.s.) at opening",
+      "summary": "Across 1997–2008, the authors analyzed 6,381 single-family transactions within 1 mile of the 15 Blue Line stations, estimating separate semi-log/log-log Hedonic Price Analysis models across four implementation phases using ln(street-network distance) to the nearest station. Because network distance measures feet away from a platform, a positive coefficient indicates higher prices farther from the station—meaning immediate track proximity reduced property values. A statistically significant positive distance coefficient persisted from 1997 through 2007 along the former freight railway and industrial zones. Once revenue service began in November 2007, a formal Z-test confirmed that the coefficient dropped significantly relative to the three preceding phases and ceased to be distinguishable from zero: active transit offset the legacy industrial corridor penalty.",
+      "red_line_implication": "The freight/industrial alignment penalty vanishes only after revenue service begins—directly relevant to the O-Line. Municipal land acquisition, NOAH preservation, and zoning updates cannot wait until trains run; anticipation and disruption dynamics unfold during planning and construction.",
+      "table": {
+        "caption": "Yan, Delmelle, and Duncan (2012): single-family hedonic models by Blue Line implementation phase",
+        "columns": [
+          "Implementation Phase",
+          "Time Window",
+          "Sample Size (n)",
+          "ln(Network Distance) Coef (SE)",
+          "Model R²",
+          "Residual Moran's I",
+          "Market Interpretation"
+        ],
+        "rows": [
+          [
+            "Pre-planning",
+            "1997–1998",
+            "1,592",
+            "+0.123 (0.028)*",
+            "0.779*",
+            "0.097*",
+            "Corridor proximity penalized single-family values"
+          ],
+          [
+            "Planning (post-1998 tax vote)",
+            "1999–2005",
+            "2,568",
+            "+0.169 (0.022)*",
+            "0.786*",
+            "0.110*",
+            "Penalty persisted during alignment planning"
+          ],
+          [
+            "Construction (Feb 2005 start)",
+            "2005–2007",
+            "1,308",
+            "+0.148 (0.027)*",
+            "0.811*",
+            "0.167*",
+            "Construction disruption sustained proximity discount"
+          ],
+          [
+            "Operation (Nov 2007 opening)",
+            "2007–2008",
+            "913",
+            "+0.052 (0.033)",
+            "0.837*",
+            "0.021*",
+            "Coefficient fell significantly and lost significance (p ≥ 0.05)"
+          ]
+        ],
+        "footnote": "* Statistically significant at p < 0.05."
+      }
+    },
+    {
+      "id": "bardaka-ncdot-2023",
+      "authors": "Eleni Bardaka, Chang Liu, Adam Schmidt, & Jonathan Pelletier",
+      "year": 2023,
+      "title": "NCDOT Project 2020-37 Part I — Spatiotemporal housing, equity, and commercial turnover",
+      "journal": "NCDOT / FHWA Report No. FHWA/NC/2020-37 (May 2023)",
+      "corridor": "Original LYNX Blue Line & Blue Line Extension, Charlotte, NC",
+      "headline_metric": "Peak gains at 0.25–0.5 mi; BLE muted by recession; incumbent retention + chain entry",
+      "summary": "Evaluating both the Original Blue Line and the Blue Line Extension, Bardaka et al. analyzed 30 years of single-family sales with Difference-in-Differences designs, a block-group Social Status Index (SSI) for neighborhood change, and Negative Binomial DiD models on Data Axle business microdata (1998–2019). Single-family price gains peaked within 0.25 to 0.5 miles of stations, with 2016 estimates reaching +71.3% in low-SSI neighborhoods and +28.5% in medium-SSI neighborhoods relative to pre-announcement baselines. The Blue Line Extension lacked pre-opening anticipation effects because the 2007–2009 Great Recession muted early market momentum. Contrary to commercial-displacement narratives, service businesses and retailers offering frequently consumed goods between 0.25 and 0.5 miles experienced fewer exits than controls, while non-local (chain) business entries rose during construction and operations. The authors recommended pairing TOD with affordable housing integration and logging pre- and post-project socioeconomic metrics in NCDOT’s ATLAS database.",
+      "red_line_implication": "Anticipation depends on macro timing—the 2024–2026 Red Line certainty window (O-Line acquisition, P.A.V.E. sales tax, 30% design) differs sharply from the BLE’s recession-era start. Distinguish local business survival from chain-store entry when designing small-business stabilization near Camp North End, Harris, and Eastfield."
+    },
+    {
+      "id": "delmelle-debrezion-bridge",
+      "authors": "Delmelle, Nilsson, & Schuch (2021); Debrezion, Pels, & Rietveld (2007)",
+      "year": 2021,
+      "title": "Center-city sorting, muted suburban gentrification, and commuter vs. light-rail premiums",
+      "journal": "UNC Charlotte / NSF Grant No. 1759714; Transportation Research Part A (Debrezion et al. meta-analysis)",
+      "corridor": "Charlotte Blue Line Extension & international rail capitalization meta-analysis",
+      "headline_metric": "Urban sorting ≠ suburban displacement; commuter rail premiums exceed LRT",
+      "summary": "In a mixed-methods UNC Charlotte and NSF study of the Blue Line Extension, lower-income residents were not more likely to move out of new transit neighborhoods—but HMDA records showed White mortgage applicants rising and Black applicants declining near Uptown, where residents perceived new TOD apartments as built for younger professional newcomers. Investigators found no significant quantitative evidence of gentrification in suburban station areas. Nilsson and Delmelle (2018) emphasize that gentrification is neither automatic nor typical after station placement; transit accelerates change only where center-city proximity and housing demand already exist. Canales, Nilsson, and Delmelle (2019) found no significant relative increase in local neighborhood employment density post-opening. Separately, Debrezion, Pels, and Rietveld’s meta-analysis estimated average station-zone premiums of +4.2% residential and +16.4% commercial, with commercial values 12.2% higher than residential within 0.25 miles—and noted that commuter rail stations consistently delivered higher positive property-value impacts than light or heavy rail stations. We’ve taken a look into the effect of light rail on Charlotte, but commuter rail is a different ball game; that modal distinction matters for the Red Line.",
+      "red_line_implication": "Inner-core walksheds warrant anti-displacement and NOAH tools tied to in-mover sorting; North Mecklenburg town centers face muted suburban gentrification risk but parking/traffic disamenities at auto-oriented termini. Do not transfer Blue Line LRT elasticities one-for-one onto a lower-frequency commuter rail corridor."
+    }
+  ]
+}

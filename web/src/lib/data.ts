@@ -2,6 +2,7 @@ import { existsSync, promises as fs } from "fs";
 import path from "path";
 import type {
   CorridorTransferRow,
+  LiteratureContent,
   LiteratureStudy,
   RedLineStation,
   RedLineSummary,
@@ -10,6 +11,7 @@ import type {
 
 export type {
   CorridorTransferRow,
+  LiteratureContent,
   LiteratureStudy,
   RedLineStation,
   RedLineSummary,
@@ -69,10 +71,15 @@ export async function getCorridorTransfers(): Promise<CorridorTransferRow[]> {
   );
 }
 
-export async function getLiterature(): Promise<LiteratureStudy[]> {
-  return readJsonFile<LiteratureStudy[]>(
+export async function getLiterature(): Promise<LiteratureContent> {
+  const raw = await readJsonFile<LiteratureContent | LiteratureStudy[]>(
     path.join(contentDir, "literature.json"),
   );
+  // Support legacy bare arrays during content migration.
+  if (Array.isArray(raw)) {
+    return { methodological_note: "", studies: raw };
+  }
+  return raw;
 }
 
 export async function getPolicyBriefMarkdown(): Promise<string> {

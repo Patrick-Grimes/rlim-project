@@ -36,6 +36,13 @@ export type CorridorTransferRow = {
   transfer_count: number;
 };
 
+export type LiteratureTable = {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+  footnote?: string;
+};
+
 export type LiteratureStudy = {
   id: string;
   authors: string;
@@ -46,6 +53,12 @@ export type LiteratureStudy = {
   headline_metric: string;
   summary: string;
   red_line_implication: string;
+  table?: LiteratureTable;
+};
+
+export type LiteratureContent = {
+  methodological_note: string;
+  studies: LiteratureStudy[];
 };
 
 /** Mount Mourne sits in Iredell County; Mecklenburg parcel metrics are not applicable. */
