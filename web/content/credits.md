@@ -11,6 +11,7 @@
 - **Delmelle, E., Nilsson, I., & Schuch, J. C. (2021).** Mixed-methods study of Charlotte’s Blue Line Extension (NSF Grant No. 1759714, September 2021). UNC Charlotte.
 - **Dubé, J., Thériault, M., & Des Rosiers, F. (2013).** Commuter rail accessibility and house values: The case of the Montreal South Shore. *Transportation Research Part A*.
 - **Ko, K. (2021).** Twin Cities evaluation of LRT value transfer and transferability of rail capitalization estimates. (Summarizing U.S. single-family and multifamily ranges used as methodological guardrails.)
+- **Journal of Transport and Land Use (vol. 16.1).** Repeat-sales and hedonic analysis of six suburban Metrorail stations in Prince George’s County, Maryland (housing prices +4.6% per mile farther from the station at 1 mile—suburban parking/traffic disamenity).
 - **Le, H., Lim, W. L., & Leong, W. Y.** Urban rail land enhancement and intensification (ScienceDirect S096669231830228X). Full text unavailable due to publisher access restrictions; estimates omitted from RLIM.
 
 ---
